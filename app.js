@@ -5,20 +5,20 @@ const TEXT = {
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። የድምፅ ፋይል (m4a፣ mp3 ወይም wav) ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
-    home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
+    home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose a sound file (m4a, mp3 or wav).", full: "This phone's storage is full. Get your file, then delete a book or note.",
-    home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
+    home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
     about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
 const FONTS = ["Ebrima", "Nyala", "Abyssinica SIL", "Noto Serif Ethiopic"];
 const MB = { am: 35, en: 32 };
-const ICON = { mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', get: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>', note: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ICON = { mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', get: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>', note: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/>', wave: '<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 // ---------- saved state: one localStorage entry per document
@@ -65,9 +65,18 @@ const row = (name, sub, ic, open, del) => el("div", { className: "doc" },
   el("button", { onclick: open }, el("i", { innerHTML: icon(ic) }), el("span", {}, name, el("small", { textContent: sub })), el("i", { innerHTML: icon("go") })),
   ...(del ? [el("button", { className: "icon", innerHTML: icon("bin"), ariaLabel: `${t("del")} ${name}`, onclick: del })] : []));
 const undo = f => note(t("gone"), { label: t("undo"), run() { f(); render(); idle(); } });
+// Writing lives only on this phone, so after 100 new words the library asks for a copy, at most once a day when put off
+const unsaved = d => words(d.items) - (d.out || 0);
+const copied = () => { doc.out = words(doc.items); store("doc:" + doc.id, doc); };
+function reminder(all) {
+  const d = all.filter(d => unsaved(d) >= 100).sort((a, b) => unsaved(b) - unsaved(a))[0]; if (!d || Date.now() < (app.later || 0)) return [];
+  return [el("div", { className: "remind" }, el("p", { textContent: t("remind", d.title || t("untitled")) }),
+    el("button", { className: "keep", textContent: t("keep"), onclick() { go(d); $("#out").onclick(); } }), el("button", { textContent: t("later"), onclick() { app.later = Date.now() + 864e5; saveApp(); render(); } }))];
+}
 function library() {
   const all = allDocs().map(fit), d = all.find(x => x.id === app.open), c = d?.items.find(i => i.h && i.id === app.sec), out = [];
   const count = d => `${t(d.kind + "C", secs(d).length)} · ${t("words", words(d.items))}`;
+  out.push(...reminder(all));
   if (c) out.push(el("h2", { textContent: t("last") }), row(d.title || t("untitled"), secName(c, d), d.kind, () => go(d, c)));
   for (const k of ["book", "note"]) {
     const l = all.filter(d => d.kind === k); if (!l.length) continue;
@@ -83,7 +92,7 @@ function render() {
   $("#text").replaceChildren(...(sec ? doc.items.slice(span()[0] + 1, span()[1]).map(block) : [])); $("#list").replaceChildren(...(sec ? [] : doc ? chapters() : library()));
   $("#empty b").textContent = t(doc ? "e1" : "h1"); $("#empty span").textContent = t(doc ? "e2" : "h2");
   if (doc) $("#chap span").textContent = $("#more").textContent = t(doc.kind + "N"); $("#type span").textContent = t("type");
-  $("#done").textContent = t("done"); $("#nb").textContent = t("newBook"); $("#nn").textContent = t("newNote");
+  $("#done").textContent = t("done"); $("#pick").replaceChildren(...(doc ? [] : [filePick()])); $("#lang").hidden = !!doc; $("#lang span").textContent = app.ui === "am" ? "English" : "አማርኛ"; $("#lang").ariaLabel = `${t("ui")}: ${$("#lang span").textContent}`; $("#nb").textContent = t("newBook"); $("#nn").textContent = t("newNote");
   $("#shelf").ariaLabel = doc ? t("back") : t("home"); $("#out").hidden = !doc; $("#out").ariaLabel = t("out"); $("#opt").ariaLabel = t("opts"); blank();
   const B = TG()?.BackButton; if (doc) B?.show(); else B?.hide();
 }
@@ -95,6 +104,7 @@ $("#type").onclick = () => { const i = { id: uid(), h: 0, t: "" }; doc.items.spl
 $("#chap").onclick = $("#more").onclick = () => leave(() => { const c = { id: uid(), h: 1, t: "" }; doc.items.splice(sec ? span()[1] : doc.items.length, 0, c); saveDoc(); go(doc, c); });
 for (const [id, kind] of [["#nb", "book"], ["#nn", "note"]]) $(id).onclick = () => { const d = newDoc(kind); go(d); $("#title").focus(); };
 $("#shelf").onclick = back;
+$("#lang").onclick = () => { app.ui = app.ui === "am" ? "en" : "am"; app.picked = true; saveApp(); render(); idle(); };
 
 // iPhone keyboards have no key that closes them: a Done button sits just above the keyboard while writing
 const typing = () => document.activeElement?.isContentEditable;
@@ -254,6 +264,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stop(
 
 // ---------- a sound file, such as a saved voice message
 // No "accept" filter: iPhone greys out Voice Memos and Telegram voice files when there is one.
+const filePick = () => el("label", { className: "big soft pick" }, el("span", { innerHTML: icon("wave") }, t("fromFile")), el("input", { type: "file", ariaLabel: t("fromFile"), onchange(e) { const f = e.target.files[0]; e.target.value = ""; $("#dlg").close(); fromFile(f); } }));
 async function fromFile(f) {
   if (!f || state !== "idle") return;
   if (!sec) { const d = doc || newDoc("note"); go(d, secs(d).at(-1)); } // from the library: a new note
@@ -293,9 +304,9 @@ $("#out").onclick = async () => {
     const made = new File([Docx.make({ title, items: flat() }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
     let shares = false; try { shares = !!navigator.canShare?.({ files: [made] }); } catch { }
     how = TG() && shares ? "share" : TG() ? "link" : "";
-    if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); } })));
-    else if (how) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => TG().openLink(u)))); }
-    else body.push(big(t("word"), () => download(Docx.make({ title, items: flat() }, style()), fileName(title, ".docx"))), big(t("txt"), () => download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")), true));
+    if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).then(copied).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); copied(); } })));
+    else if (how) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => { TG().openLink(u); if (n === l.length - 1) copied(); }))); }
+    else body.push(big(t("word"), () => { download(Docx.make({ title, items: flat() }, style()), fileName(title, ".docx")); copied(); }), big(t("txt"), () => { download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")); copied(); }, true));
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
     if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
   }
@@ -318,7 +329,7 @@ $("#opt").onclick = () => {
   const pick = (k, list) => { const s = el("select", { onchange() { app[k] = typeof app[k] === "number" ? +s.value : s.value; if (k === "ui") app.picked = true; saveApp(); render(); idle(); if (k === "ui") $("#opt").onclick(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
   const langs = [["am", t("am")], ["en", t("en")]], box = el("input", { type: "checkbox", checked: app.split, onchange() { app.split = box.checked; saveApp(); } });
   sheet(t("opts"), [pick("ui", langs), pick("speech", langs), pick("font", FONTS.map(f => [f, f])), pick("size", [11, 12, 13, 14, 16].map(n => [n, n])), pick("space", [[100, "1"], [115, "1.15"], [150, "1.5"], [200, "2"]]), el("label", { className: "set" }, t("split"), box),
-    el("label", { className: "big soft pick" }, t("fromFile"), el("input", { type: "file", id: "file", onchange(e) { const f = e.target.files[0]; $("#dlg").close(); fromFile(f); } })), el("p", { className: "say", textContent: t("about") })]);
+    filePick(), el("p", { className: "say", textContent: t("about") })]);
 };
 
 // ---------- start

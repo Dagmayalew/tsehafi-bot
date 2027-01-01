@@ -61,6 +61,9 @@ dialog::backdrop { background: #0008; }
 i { display: flex; flex: none; } .doc i { color: var(--dim); } .doc i:first-child { color: var(--green); }
 #list h2 { font-size: 15px; color: var(--dim); margin: 26px 0 6px; } #list h2:first-child { margin-top: 0; }
 #list .doc:last-child { border-bottom: 1px solid var(--line); }
+.remind { background: var(--soft); border-radius: 14px; padding: 14px 16px 6px; margin-bottom: 26px; } .remind p { margin: 0 0 4px; }
+.remind button { padding: 0; margin-right: 22px; color: var(--dim); font-weight: 700; } .remind .keep { color: var(--green); }
+.remind + h2 { margin-top: 0 !important; }
 .two { display: none; gap: 10px; max-width: 480px; margin: 0 auto; } .two .big { margin-top: 0; }
 body[data-at=home] #row, body[data-at=book] #row { display: none; }
 body[data-at=home] #at-home, body[data-at=book] #at-book { display: flex; }
@@ -68,6 +71,9 @@ body:not([data-at=page]) #note:empty { display: none; }
 #shelf:disabled { color: inherit; cursor: default; } [hidden] { display: none !important; }
 .big { width: 100%; min-height: 54px; margin-top: 12px; border-radius: 12px; background: var(--green); color: var(--on); font-weight: 700; }
 .pick { position: relative; display: grid; place-items: center; cursor: pointer; }
+.pick span, #lang { display: flex; align-items: center; gap: 8px; }
+#lang { color: var(--dim); font-weight: 700; font-size: 15px; }
+#pick { max-width: 480px; margin: 0 auto; } #pick .big { margin-top: 10px; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
 .pick:focus-within { outline: 3px solid var(--green); outline-offset: 2px; }
 .big.soft { background: var(--soft); color: var(--ink); }
@@ -79,6 +85,7 @@ body:not([data-at=page]) #note:empty { display: none; }
 <header>
   <button id="shelf"></button>
   <button id="out"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></button>
+  <button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.800 6 3.800 9s-.8 6-3.800 9c-3-3-3.800-6-3.800-9S9 6 12 3z"/></svg><span></span></button>
   <button id="opt"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
 </header>
 <main>
@@ -90,6 +97,7 @@ body:not([data-at=page]) #note:empty { display: none; }
 <div id="dock">
   <div id="note" role="status" aria-live="polite"></div>
   <div class="two" id="at-home"><button class="big" id="nb"></button><button class="big soft" id="nn"></button></div>
+  <div id="pick"></div>
   <div class="two" id="at-book"><button class="big" id="more"></button></div>
   <div id="row">
     <button id="chap"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 11h8M5 17h8M18 13v6m-3-3h6"/></svg><span></span></button>
