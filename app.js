@@ -5,14 +5,14 @@ const TEXT = {
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። የድምፅ ፋይል (m4a፣ mp3 ወይም wav) ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
-    home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
+    home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", author: "የደራሲው ስም", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose a sound file (m4a, mp3 or wav).", full: "This phone's storage is full. Get your file, then delete a book or note.",
-    home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
+    home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", author: "Author's name", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
     about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
@@ -23,7 +23,7 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, open: "", sec: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", open: "", sec: "", ...read("app", {}) };
 if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
 // Three places: the library (no doc), a book or note (doc, no sec), and one chapter or page (sec).
 // A chapter is a heading in doc.items plus everything up to the next heading.
@@ -290,7 +290,7 @@ const style = () => ({ font: app.font, size: app.size, space: app.space });
 // link, after the #: that part of a link is never sent to a server. Long books are split into parts that fit.
 async function links() {
   const out = [], LIMIT = 30000; let rest = flat();
-  while (rest.length) { let n = rest.length, s; for (;;) { s = await pack({ t: doc.title || t("untitled"), i: rest.slice(0, n).map(i => [i.h, i.t]), s: style(), u: app.ui }); if (s.length <= LIMIT || n === 1) break; n = Math.max(1, Math.floor(n * LIMIT / s.length * .95)); } out.push(url("./").split(/[?#]/)[0] + "#w=" + s); rest = rest.slice(n); }
+  while (rest.length) { let n = rest.length, s; for (;;) { s = await pack({ t: doc.title || t("untitled"), i: rest.slice(0, n).map(i => [i.h, i.t]), s: style(), u: app.ui, k: doc.kind, a: app.author }); if (s.length <= LIMIT || n === 1) break; n = Math.max(1, Math.floor(n * LIMIT / s.length * .95)); } out.push(url("./").split(/[?#]/)[0] + "#w=" + s); rest = rest.slice(n); }
   return out;
 }
 const asText = () => [doc.title || t("untitled"), ...flat().map(i => i.t)].join("\n\n");
@@ -301,12 +301,16 @@ $("#out").onclick = async () => {
   else {
     // iPhone: hand the finished file to the system's share sheet, without leaving Telegram. The file is made before the
     // tap, because sharing must start inside it. Telegram for Android can't take a file made on the page, so it gets links.
-    const made = new File([Docx.make({ title, items: flat() }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-    let shares = false; try { shares = !!navigator.canShare?.({ files: [made] }); } catch { }
+    const make = () => new File([Docx.make({ title, kind: doc.kind, author: app.author, items: flat() }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    let made = make(), l = [], shares = false; try { shares = !!navigator.canShare?.({ files: [made] }); } catch { }
+    if (doc.kind === "book") { // the name for the title page; the file is made again as it's typed
+      const a = el("input", { type: "text", value: app.author, autocomplete: "name", maxLength: 80, oninput() { app.author = a.value.trim(); saveApp(); made = make(); if (how === "link") links().then(v => { l = v; }); }, onkeydown(e) { if (e.key === "Enter") a.blur(); } });
+      body.push(el("label", { className: "set" }, t("author"), a));
+    }
     how = TG() && shares ? "share" : TG() ? "link" : "";
     if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).then(copied).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); copied(); } })));
-    else if (how) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => { TG().openLink(u); if (n === l.length - 1) copied(); }))); }
-    else body.push(big(t("word"), () => { download(Docx.make({ title, items: flat() }, style()), fileName(title, ".docx")); copied(); }), big(t("txt"), () => { download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")); copied(); }, true));
+    else if (how) { l = await links(); l.forEach((_, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => { TG().openLink(l[n] || l.at(-1)); if (n === l.length - 1) copied(); }))); }
+    else body.push(big(t("word"), () => { download(made, fileName(title, ".docx")); copied(); }), big(t("txt"), () => { download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")); copied(); }, true));
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
     if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
   }
@@ -315,7 +319,7 @@ $("#out").onclick = async () => {
 async function arrive() { // opened by such a link: make the file here
   const s = location.hash.match(/^#w=(.+)/)?.[1]; if (!s) return;
   history.replaceState(null, "", location.pathname);
-  try { const d = await open(s), go = () => download(Docx.make({ title: d.t, items: d.i.map(([h, x]) => ({ h, t: x })) }, d.s), fileName(d.t, ".docx")); app.ui = d.u === "en" ? "en" : "am"; render(); idle(); sheet(t("ready"), [el("p", { className: "say", textContent: d.t }), el("button", { className: "big", textContent: t("save"), onclick: go })]); } catch (e) { console.error(e); note(t("oops"), { bad: true }); }
+  try { const d = await open(s), go = () => download(Docx.make({ title: d.t, kind: d.k, author: d.a, items: d.i.map(([h, x]) => ({ h, t: x })) }, d.s), fileName(d.t, ".docx")); app.ui = d.u === "en" ? "en" : "am"; render(); idle(); sheet(t("ready"), [el("p", { className: "say", textContent: d.t }), el("button", { className: "big", textContent: t("save"), onclick: go })]); } catch (e) { console.error(e); note(t("oops"), { bad: true }); }
 }
 
 // ---------- sheets

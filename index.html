@@ -51,7 +51,8 @@ dialog::backdrop { background: #0008; }
 .top h3 { margin: 0; font-size: 21px; }
 .set { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; border-top: 1px solid var(--line); }
 .set select { max-width: 56%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
-.set input { width: 24px; height: 24px; accent-color: var(--green); }
+.set input[type=text] { flex: 1; min-width: 0; width: auto; height: 44px; padding: 0 12px; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.set input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--green); }
 .doc { display: flex; align-items: center; border-top: 1px solid var(--line); }
 .doc > button:first-child { flex: 1; min-width: 0; text-align: start; padding: 10px 4px; }
 .doc small { display: block; color: var(--dim); font-size: 14px; }
