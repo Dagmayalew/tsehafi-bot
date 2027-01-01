@@ -3,14 +3,14 @@ const $ = s => document.querySelector(s), el = (tag, set = {}, ...kids) => { con
 const TEXT = {
   am: { untitled: "ርእስ የሌለው ሰነድ", title: "ርእስ ይጻፉ", chapter: "ምዕራፍ", type: "በእጅ ይጻፉ", chHint: "የምዕራፉ ርእስ", pHint: "እዚህ ይጻፉ…",
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
-    speak: "በ{0} ይናገሩ", swap: "ወደ {0} ይቀይሩ", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
+    speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
     docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
     about: "ሰነዶችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ሰነዶችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", title: "Title", chapter: "Chapter", type: "Type", chHint: "Chapter title", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
-    speak: "Speak {0}", swap: "Switch to {0}", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
+    speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", full: "This phone's storage is full. Get your file, then delete a document.",
     docs: "Documents", newDoc: "New document", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "The document is empty.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
@@ -23,7 +23,8 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "am", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, open: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, open: "", ...read("app", {}) };
+if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
 let doc;
 const t = (k, ...a) => a.reduce((s, v, i) => s.replace(`{${i}}`, v), TEXT[app.ui][k]);
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { note(t("full"), { bad: true }); return false; } }
@@ -270,7 +271,7 @@ function shelf() {
 $("#shelf").onclick = () => { if (state === "work") return; stop(); if (state !== "work") shelf(); };
 $("#opt").onclick = () => {
   if (state === "rec" || state === "work") return;
-  const pick = (k, list) => { const s = el("select", { onchange() { app[k] = typeof app[k] === "number" ? +s.value : s.value; saveApp(); render(); idle(); if (k === "ui") $("#opt").onclick(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
+  const pick = (k, list) => { const s = el("select", { onchange() { app[k] = typeof app[k] === "number" ? +s.value : s.value; if (k === "ui") app.picked = true; saveApp(); render(); idle(); if (k === "ui") $("#opt").onclick(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
   const langs = [["am", t("am")], ["en", t("en")]], box = el("input", { type: "checkbox", checked: app.split, onchange() { app.split = box.checked; saveApp(); } });
   sheet(t("opts"), [pick("ui", langs), pick("speech", langs), pick("font", FONTS.map(f => [f, f])), pick("size", [11, 12, 13, 14, 16].map(n => [n, n])), pick("space", [[100, "1"], [115, "1.15"], [150, "1.5"], [200, "2"]]), el("label", { className: "set" }, t("split"), box),
     el("button", { className: "big soft", textContent: t("fromFile"), onclick() { $("#dlg").close(); $("#file").click(); } }), el("p", { className: "say", textContent: t("about") })]);
