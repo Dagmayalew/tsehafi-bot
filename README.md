@@ -9,7 +9,7 @@ Speak, and it becomes an Amharic or English document. A Telegram Mini App and we
 Any static host with HTTPS works. On GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
 Then in @BotFather: the bot, Bot Settings, Menu Button, and give it the page's address.
 
-After changing `index.html`, `app.js` or other app files, raise the number in `sw.js` (now `app-4`).
+After changing `index.html`, `app.js` or other app files, raise the number in `sw.js` (now `app-5`).
 
 ## Try it locally
 `python3 -m http.server` and open http://localhost:8000
