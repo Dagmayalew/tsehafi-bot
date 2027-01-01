@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ጸሐፊ</title>
+<meta name="description" content="በድምፅዎ በአማርኛ ይጻፉ። ድምፅዎ ከስልክዎ አይወጣም።">
+<meta name="theme-color" content="#FBFAF5">
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<style>
+@font-face { font-family: Geez; src: url(fonts/e400.woff2); font-weight: 400; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
+@font-face { font-family: Geez; src: url(fonts/e700.woff2); font-weight: 700; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
+:root { --page: #FBFAF5; --ink: #1B211D; --dim: #626B64; --line: #DEDFD5; --soft: #EEEFE6; --green: #0B7A4B; --on: #FFF; --red: #BE2F22; --draft: #7A837C; }
+@media (prefers-color-scheme: dark) { :root { --page: #151815; --ink: #ECEEE6; --dim: #A2AAA3; --line: #323832; --soft: #222722; --green: #3DB883; --on: #0C1A13; --red: #F0786B; --draft: #8E978F; } }
+* { box-sizing: border-box; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100%; background: var(--page); color: var(--ink); font: 400 16px/1.5 Geez, system-ui, sans-serif; overflow-wrap: anywhere; }
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; min-height: 44px; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 6px 8px; background: var(--page); border-bottom: 1px solid var(--line); }
+header button { padding: 0 10px; border-radius: 10px; }
+#shelf { flex: 1; min-width: 0; text-align: start; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+#shelf span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+main { max-width: 680px; margin: 0 auto; padding: 28px 22px 230px; }
+#title { font: 700 30px/1.35 Geez, Georgia, serif; text-align: center; margin: 0 0 30px; text-wrap: balance; }
+#text { font: 400 19px/1.85 Geez, Georgia, serif; }
+#text p, #text h2 { margin: 0 0 18px; white-space: pre-wrap; border-radius: 6px; }
+#text h2 { font: 700 23px/1.5 Geez, Georgia, serif; margin: 38px 0 14px; }
+[contenteditable]:focus { outline: none; background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
+[contenteditable]:empty::before { content: attr(data-hint); color: var(--draft); }
+#draft { color: var(--draft); }
+#empty { color: var(--dim); text-align: center; padding: 26px 0; }
+#empty b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 6px; }
+#dock { position: fixed; inset: auto 0 0; z-index: 3; background: var(--page); border-top: 1px solid var(--line); padding: 8px 14px calc(12px + env(safe-area-inset-bottom)); }
+#note { min-height: 24px; margin: 0 auto 6px; max-width: 680px; text-align: center; color: var(--dim); font-size: 15px; }
+#note.bad { color: var(--red); }
+#note button { min-height: 0; padding: 2px 8px; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; max-width: 480px; margin: 0 auto; }
+#row > button:not(#mic) { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; color: var(--dim); min-height: 56px; justify-content: center; }
+#mic { width: 76px; height: 76px; border-radius: 50%; background: var(--green); color: var(--on); display: grid; place-items: center; box-shadow: 0 0 0 calc(var(--lv, 0) * 16px) color-mix(in srgb, var(--red) 28%, transparent); }
+#mic svg { width: 34px; height: 34px; }
+#mic.on { background: var(--red); }
+#mic:disabled { background: var(--line); color: var(--dim); cursor: default; }
+dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; border-radius: 20px 20px 0 0; background: var(--page); color: var(--ink); }
+dialog::backdrop { background: #0008; }
+.in { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; max-height: 86dvh; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.top h3 { margin: 0; font-size: 21px; }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; border-top: 1px solid var(--line); }
+.set select { max-width: 56%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+.set input { width: 24px; height: 24px; accent-color: var(--green); }
+.doc { display: flex; align-items: center; border-top: 1px solid var(--line); }
+.doc > button:first-child { flex: 1; min-width: 0; text-align: start; padding: 10px 4px; }
+.doc small { display: block; color: var(--dim); font-size: 14px; }
+.doc .now { color: var(--green); font-weight: 700; }
+.big { width: 100%; min-height: 54px; margin-top: 12px; border-radius: 12px; background: var(--green); color: var(--on); font-weight: 700; }
+.big.soft { background: var(--soft); color: var(--ink); }
+.say { color: var(--dim); font-size: 15px; margin: 14px 0 0; }
+.icon { width: 44px; display: grid; place-items: center; color: var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <button id="shelf"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span></span></button>
+  <button id="out"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></button>
+  <button id="opt"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
+</header>
+<main>
+  <h1 id="title" contenteditable="true" spellcheck="false"></h1>
+  <div id="text"></div>
+  <div id="empty"><b></b><span></span></div>
+</main>
+<div id="dock">
+  <div id="note" role="status" aria-live="polite"></div>
+  <div id="row">
+    <button id="chap"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 11h8M5 17h8M18 13v6m-3-3h6"/></svg><span></span></button>
+    <button id="mic" disabled></button>
+    <button id="type"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span></span></button>
+  </div>
+</div>
+<input type="file" id="file" accept="audio/*,video/*,.ogg,.oga" hidden>
+<dialog id="dlg"><div class="in"></div></dialog>
+<script src="docx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

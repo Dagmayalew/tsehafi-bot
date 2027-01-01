@@ -1,0 +1,15 @@
+# ጸሐፊ (Tsehafi)
+Speak, and it becomes an Amharic or English document. A Telegram Mini App and website that runs entirely on the writer's phone: no server, and no sound or text leaves the device.
+
+- `index.html`, `app.js`: the app. `worker.js`: speech recognition. `docx.js`: makes the Word file. `sw.js`: opens offline.
+- `engine/`, `models/`: TinyASR (WebAssembly, commit c2e03f2) and its Amharic and English models, Apache-2.0. Silero VAD: MIT. `fonts/`: Noto Serif Ethiopic, OFL.
+- `server/`: an optional bot in Go that does the same through voice messages. It needs a server of its own. The app doesn't use it.
+
+## Publish
+Any static host with HTTPS works. On GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
+Then in @BotFather: the bot, Bot Settings, Menu Button, and give it the page's address.
+
+After changing `index.html`, `app.js` or other app files, raise the number in `sw.js` (`app-1`).
+
+## Try it locally
+`python3 -m http.server` and open http://localhost:8000
