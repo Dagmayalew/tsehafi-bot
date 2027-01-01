@@ -5,14 +5,14 @@ const TEXT = {
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "ወደ {0} ይቀይሩ", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
-    docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
+    docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
     about: "ሰነዶችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ሰነዶችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", title: "Title", chapter: "Chapter", type: "Type", chHint: "Chapter title", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Switch to {0}", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", full: "This phone's storage is full. Get your file, then delete a document.",
-    docs: "Documents", newDoc: "New document", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "The document is empty.",
+    docs: "Documents", newDoc: "New document", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "The document is empty.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
     about: "Your documents are kept only on this phone. Deleting the app's or browser's data deletes them, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
@@ -110,18 +110,24 @@ async function load(lang) { // true when that language is ready to hear
 // ---------- from words to paragraphs
 let sink, take, behind = 0; // sink: where words go now. take: the last recording, to hear it again in the other language
 function newSink(at, hidden) { return { at, hidden, items: [], end: null }; }
+// The Amharic model sometimes ends with a Latin full stop, alone or after "።": keep one Amharic mark.
+const ETH = "\\u1200-\\u135A", tidy = s => s.replace(/([።፤፣?!])[.,]+$/, "$1").replace(new RegExp(`([${ETH}])\\.$`), "$1።");
 function put(ws) {
-  for (const w of ws) {
+  for (const w0 of ws) {
     let i = sink.items.at(-1);
-    if (!i || (app.split && sink.end !== null && w.start - sink.end >= 2) || i.t.length > 1500 && /[።.?!]$/.test(i.t)) {
+    if (/^[.,]+$/.test(w0.text)) { if (i && new RegExp(`[${ETH}]$`).test(i.t) && w0.text[0] === ".") i.t += "።"; else if (i && /[a-z0-9]$/i.test(i.t)) i.t += w0.text; sink.end = w0.end; show(i); continue; }
+    const w = { ...w0, text: tidy(w0.text) }, gap = sink.end === null ? 0 : w.start - sink.end;
+    // a pause starts a paragraph after a finished sentence; in the middle of one, only a long pause does
+    if (!i || (app.split && gap >= (/[።.?!]$/.test(i.t) ? 2 : 5)) || i.t.length > 1500 && /[።.?!]$/.test(i.t)) {
       i = { id: uid(), h: 0, t: "" }; sink.items.push(i);
       if (!sink.hidden) { doc.items.splice(sink.at++, 0, i); const n = block(i); const d = $("#draft"); d ? d.before(n) : $("#text").append(n); }
     }
     i.t += (i.t && !w.join ? " " : "") + w.text; sink.end = w.end;
-    if (!sink.hidden) $(`[data-id="${i.id}"]`).textContent = i.t;
+    show(i);
   }
   if (!sink.hidden) saveDoc();
 }
+function show(i) { if (i && !sink.hidden) $(`[data-id="${i.id}"]`).textContent = i.t; }
 function draft(ws) { let d = $("#draft"); const s = ws.map(w => w.text).join(" "); if (!s) return d?.remove(); if (!d) { d = el("p", { id: "draft" }); $("#text").append(d); } d.textContent = s; follow(); }
 const follow = () => { const d = $("#draft") || $("#text").lastElementChild; if (d && state === "rec") { const over = d.getBoundingClientRect().bottom - (innerHeight - $("#dock").offsetHeight - 24); if (over > 0) scrollBy(0, over); } };
 function heard({ data: m }) {
@@ -224,14 +230,20 @@ async function links() {
 }
 const asText = () => [doc.title || t("untitled"), ...doc.items.map(i => i.t)].join("\n\n");
 $("#out").onclick = async () => {
-  stop(); const body = [], title = doc.title || t("untitled");
+  stop(); const body = [], title = doc.title || t("untitled"); let how = "";
   const big = (label, run, soft) => el("button", { className: "big" + (soft ? " soft" : ""), textContent: label, onclick: run });
   if (!doc.items.length) body.push(el("p", { className: "say", textContent: t("outEmpty") }));
   else {
-    if (TG()) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => TG().openLink(u)))); }
+    // iPhone: hand the finished file to the system's share sheet, without leaving Telegram. The file is made before the
+    // tap, because sharing must start inside it. Telegram for Android can't take a file made on the page, so it gets links.
+    const made = new File([Docx.make({ title, items: doc.items }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    let shares = false; try { shares = !!navigator.canShare?.({ files: [made] }); } catch { }
+    how = TG() && shares ? "share" : TG() ? "link" : "";
+    if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); } })));
+    else if (how) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => TG().openLink(u)))); }
     else body.push(big(t("word"), () => download(Docx.make({ title, items: doc.items }, style()), fileName(title, ".docx"))), big(t("txt"), () => download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")), true));
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
-    if (TG()) body.push(el("p", { className: "say", textContent: t("outTg") }));
+    if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
   }
   sheet(t("out"), body);
 };
