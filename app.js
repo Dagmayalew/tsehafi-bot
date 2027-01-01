@@ -4,14 +4,14 @@ const TEXT = {
   am: { untitled: "ርእስ የሌለው ሰነድ", title: "ርእስ ይጻፉ", chapter: "ምዕራፍ", type: "በእጅ ይጻፉ", chHint: "የምዕራፉ ርእስ", pHint: "እዚህ ይጻፉ…",
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
-    micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
+    micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። የድምፅ ፋይል (m4a፣ mp3 ወይም wav) ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
     docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
     about: "ሰነዶችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ሰነዶችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", title: "Title", chapter: "Chapter", type: "Type", chHint: "Chapter title", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
-    micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", full: "This phone's storage is full. Get your file, then delete a document.",
+    micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose a sound file (m4a, mp3 or wav).", full: "This phone's storage is full. Get your file, then delete a document.",
     docs: "Documents", newDoc: "New document", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "The document is empty.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
     about: "Your documents are kept only on this phone. Deleting the app's or browser's data deletes them, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
@@ -204,16 +204,16 @@ $("#mic").onclick = () => { if (state === "rec") stop(); else if (state === "idl
 document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
 
 // ---------- a sound file, such as a saved voice message
-$("#file").onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f || state !== "idle" || !await load(app.speech)) return;
+// No "accept" filter: iPhone greys out Voice Memos and Telegram voice files when there is one.
+async function fromFile(f) { if (!f || state !== "idle" || !await load(app.speech)) return;
   state = "work"; busy();
   try {
-    const c = new AudioContext(), d = await c.decodeAudioData(await f.arrayBuffer()); c.close();
+    const c = new AudioContext(); let d; try { d = await c.decodeAudioData(await f.arrayBuffer()); } finally { c.close(); }
     const off = new OfflineAudioContext(1, Math.ceil(d.duration * 16000), 16000), s = off.createBufferSource(); s.buffer = d; s.connect(off.destination); s.start();
     const a = (await off.startRendering()).getChannelData(0).slice(); take = null; sink = newSink(doc.items.length); onDone = finished;
     worker.postMessage({ type: "file", lang: app.speech, a }, [a.buffer]);
-  } catch (x) { console.error(x); state = "idle"; idle(); note(t("oops"), { bad: true }); }
-};
+  } catch (x) { console.error(x); state = "idle"; idle(); note(t("badFile"), { bad: true }); }
+}
 
 // ---------- files out
 const TG = () => { const w = window.Telegram?.WebApp; return w?.initData ? w : null; };
@@ -274,7 +274,7 @@ $("#opt").onclick = () => {
   const pick = (k, list) => { const s = el("select", { onchange() { app[k] = typeof app[k] === "number" ? +s.value : s.value; if (k === "ui") app.picked = true; saveApp(); render(); idle(); if (k === "ui") $("#opt").onclick(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
   const langs = [["am", t("am")], ["en", t("en")]], box = el("input", { type: "checkbox", checked: app.split, onchange() { app.split = box.checked; saveApp(); } });
   sheet(t("opts"), [pick("ui", langs), pick("speech", langs), pick("font", FONTS.map(f => [f, f])), pick("size", [11, 12, 13, 14, 16].map(n => [n, n])), pick("space", [[100, "1"], [115, "1.15"], [150, "1.5"], [200, "2"]]), el("label", { className: "set" }, t("split"), box),
-    el("button", { className: "big soft", textContent: t("fromFile"), onclick() { $("#dlg").close(); $("#file").click(); } }), el("p", { className: "say", textContent: t("about") })]);
+    el("label", { className: "big soft pick" }, t("fromFile"), el("input", { type: "file", id: "file", onchange(e) { const f = e.target.files[0]; $("#dlg").close(); fromFile(f); } })), el("p", { className: "say", textContent: t("about") })]);
 };
 
 // ---------- start
