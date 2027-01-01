@@ -1,5 +1,5 @@
 // Keeps the app's own files so it opens without internet. Speech models are cached by app.js.
-const C = "app-6", FILES = ["./", "app.js", "docx.js", "worker.js", "mic.js", "fonts/e400.woff2", "fonts/e700.woff2"];
+const C = "app-7", FILES = ["./", "app.js", "docx.js", "worker.js", "mic.js", "fonts/e400.woff2", "fonts/e700.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("app-") && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

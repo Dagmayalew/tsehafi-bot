@@ -1,65 +1,111 @@
 "use strict";
 const $ = s => document.querySelector(s), el = (tag, set = {}, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
 const TEXT = {
-  am: { untitled: "ርእስ የሌለው ሰነድ", title: "ርእስ ይጻፉ", chapter: "ምዕራፍ", type: "በእጅ ይጻፉ", chHint: "የምዕራፉ ርእስ", pHint: "እዚህ ይጻፉ…",
+  am: { untitled: "ርእስ የሌለው", bookT: "የመጽሐፉ ርእስ", noteT: "የማስታወሻው ርእስ", bookS: "ምዕራፍ {0}", noteS: "ገጽ {0}", bookN: "አዲስ ምዕራፍ", noteN: "አዲስ ገጽ", type: "በእጅ ይጻፉ", pHint: "እዚህ ይጻፉ…",
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
-    micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። የድምፅ ፋይል (m4a፣ mp3 ወይም wav) ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
-    docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
+    micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። የድምፅ ፋይል (m4a፣ mp3 ወይም wav) ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
+    home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
-    about: "ሰነዶችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ሰነዶችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
-  en: { untitled: "Untitled", title: "Title", chapter: "Chapter", type: "Type", chHint: "Chapter title", pHint: "Write here…",
+    about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
+  en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
-    micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose a sound file (m4a, mp3 or wav).", full: "This phone's storage is full. Get your file, then delete a document.",
-    docs: "Documents", newDoc: "New document", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "The document is empty.",
+    micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose a sound file (m4a, mp3 or wav).", full: "This phone's storage is full. Get your file, then delete a book or note.",
+    home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
     save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn an audio file into text",
-    about: "Your documents are kept only on this phone. Deleting the app's or browser's data deletes them, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
+    about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
 const FONTS = ["Ebrima", "Nyala", "Abyssinica SIL", "Noto Serif Ethiopic"];
 const MB = { am: 35, en: 32 };
-const ICON = { mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', get: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ICON = { mic: '<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', get: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', bin: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>', go: '<path d="M9 5l7 7-7 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', book: '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>', note: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, open: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, open: "", sec: "", ...read("app", {}) };
 if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
-let doc;
+// Three places: the library (no doc), a book or note (doc, no sec), and one chapter or page (sec).
+// A chapter is a heading in doc.items plus everything up to the next heading.
+let doc = null, sec = null;
 const t = (k, ...a) => a.reduce((s, v, i) => s.replace(`{${i}}`, v), TEXT[app.ui][k]);
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { note(t("full"), { bad: true }); return false; } }
 const saveApp = () => store("app", app), saveDoc = () => { doc.at = Date.now(); store("doc:" + doc.id, doc); };
 const allDocs = () => Object.keys(localStorage).filter(k => k.startsWith("doc:")).map(k => read(k)).filter(Boolean).sort((a, b) => b.at - a.at);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const words = d => d.items.reduce((n, i) => n + (i.t.match(/\S+/g) || []).length, 0);
-function openDoc(d) { doc = d || { id: uid(), title: "", items: [], at: Date.now() }; app.open = doc.id; saveApp(); take = null; render(); idle(); }
+const words = l => l.reduce((n, i) => n + (i.t.match(/\S+/g) || []).length, 0);
+const secs = d => d.items.filter(i => i.h);
+const span = (c = sec, d = doc) => { const a = d.items.indexOf(c); let b = a + 1; while (b < d.items.length && !d.items[b].h) b++; return [a, b]; };
+const secName = (c, d = doc) => c.t || t(d.kind + "S", secs(d).indexOf(c) + 1);
+function fit(d) { // writing from before the library: with chapters it's a book, without any it's a note
+  d.kind ??= d.items.some(i => i.h) ? "book" : "note"; if (!d.items[0]?.h) d.items.unshift({ id: uid(), h: 1, t: "" }); return d;
+}
+const newDoc = kind => fit({ id: uid(), kind, title: "", items: [], at: Date.now() });
+function go(d, c) {
+  if (doc && doc !== d && !doc.title && !doc.items.some(i => i.t)) localStorage.removeItem("doc:" + doc.id); // nothing was written
+  doc = d ? fit(d) : null; sec = c || null; take = null; if (sec) { app.open = doc.id; app.sec = sec.id; saveApp(); }
+  render(); idle(); scrollTo(0, 0);
+}
+let then; // where to go once the last words are written
+function leave(f) { if (state === "work") return; if (rec) { then = f; stop(); } else f(); }
+const back = () => $("#dlg").open ? $("#dlg").close() : leave(() => go(sec ? doc : null));
 
 // ---------- the page
 function editable(node, hint) { node.contentEditable = "plaintext-only"; if (node.contentEditable !== "plaintext-only") node.contentEditable = "true"; node.dataset.hint = hint; }
 function plain(node) { return node.innerText.replace(/\u00a0/g, " ").replace(/\n+$/, "").trim(); }
 document.addEventListener("paste", e => { if (!e.target.closest?.("[contenteditable]")) return; e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); });
 function block(i) {
-  const n = el(i.h ? "h2" : "p", { textContent: i.t }); n.dataset.id = i.id; editable(n, t(i.h ? "chHint" : "pHint"));
-  n.onkeydown = e => { if (e.key === "Enter" && i.h) { e.preventDefault(); n.blur(); } };
+  const n = el("p", { textContent: i.t }); n.dataset.id = i.id; editable(n, t("pHint"));
   n.oninput = () => { i.t = plain(n); saveDoc(); };
-  n.onblur = () => { if (plain(n)) return; const at = doc.items.indexOf(i), had = i.was; if (at < 0) return; doc.items.splice(at, 1); saveDoc(); n.remove(); blank(); if (had) note(t("gone"), { label: t("undo"), run() { i.t = had; doc.items.splice(at, 0, i); saveDoc(); render(); idle(); } }); };
+  n.onblur = () => { if (plain(n)) return; const at = doc ? doc.items.indexOf(i) : -1, had = i.was; if (at < 0) return; doc.items.splice(at, 1); saveDoc(); n.remove(); blank(); if (had) note(t("gone"), { label: t("undo"), run() { i.t = had; doc.items.splice(at, 0, i); saveDoc(); render(); idle(); } }); };
   n.onfocus = () => { Object.defineProperty(i, "was", { value: i.t, configurable: true }); };
   return n;
 }
-function render() {
-  document.documentElement.lang = app.ui; document.title = "ጸሐፊ";
-  $("#title").textContent = doc.title; editable($("#title"), t("title"));
-  $("#shelf span").textContent = doc.title || t("untitled");
-  $("#text").replaceChildren(...doc.items.map(block));
-  $("#empty b").textContent = t("e1"); $("#empty span").textContent = t("e2");
-  $("#chap span").textContent = t("chapter"); $("#type span").textContent = t("type");
-  $("#shelf").ariaLabel = t("docs"); $("#out").ariaLabel = t("out"); $("#opt").ariaLabel = t("opts"); blank();
+const row = (name, sub, ic, open, del) => el("div", { className: "doc" },
+  el("button", { onclick: open }, el("i", { innerHTML: icon(ic) }), el("span", {}, name, el("small", { textContent: sub })), el("i", { innerHTML: icon("go") })),
+  ...(del ? [el("button", { className: "icon", innerHTML: icon("bin"), ariaLabel: `${t("del")} ${name}`, onclick: del })] : []));
+const undo = f => note(t("gone"), { label: t("undo"), run() { f(); render(); idle(); } });
+function library() {
+  const all = allDocs().map(fit), d = all.find(x => x.id === app.open), c = d?.items.find(i => i.h && i.id === app.sec), out = [];
+  const count = d => `${t(d.kind + "C", secs(d).length)} · ${t("words", words(d.items))}`;
+  if (c) out.push(el("h2", { textContent: t("last") }), row(d.title || t("untitled"), secName(c, d), d.kind, () => go(d, c)));
+  for (const k of ["book", "note"]) {
+    const l = all.filter(d => d.kind === k); if (!l.length) continue;
+    out.push(el("h2", { textContent: t(k + "s") }), ...l.map(d => row(d.title || t("untitled"), count(d), k, () => go(d), () => { localStorage.removeItem("doc:" + d.id); render(); undo(() => store("doc:" + d.id, d)); })));
+  }
+  return out;
 }
-const blank = () => { $("#empty").hidden = doc.items.length > 0 || state === "rec"; };
-$("#title").oninput = () => { doc.title = plain($("#title")).replace(/\s+/g, " "); $("#shelf span").textContent = doc.title || t("untitled"); saveDoc(); };
+const chapters = () => secs(doc).map(c => { const [a, b] = span(c), l = doc.items.slice(a + 1, b); return row(secName(c), t("words", words(l)), "note", () => go(doc, c), secs(doc).length > 1 && (() => { const cut = doc.items.splice(a, b - a); saveDoc(); render(); undo(() => { doc.items.splice(a, 0, ...cut); saveDoc(); }); })); });
+function render() {
+  document.documentElement.lang = app.ui; document.title = "ጸሐፊ"; document.body.dataset.at = sec ? "page" : doc ? "book" : "home";
+  const h = $("#title"); h.hidden = !doc; h.textContent = sec ? sec.t : doc?.title || ""; if (doc) editable(h, sec ? t(doc.kind + "S", secs(doc).indexOf(sec) + 1) : t(doc.kind + "T"));
+  $("#shelf").replaceChildren(el("i", { innerHTML: icon(doc ? "back" : "book") }), el("span", { textContent: sec ? doc.title || t("untitled") : t("home") })); $("#shelf").disabled = !doc;
+  $("#text").replaceChildren(...(sec ? doc.items.slice(span()[0] + 1, span()[1]).map(block) : [])); $("#list").replaceChildren(...(sec ? [] : doc ? chapters() : library()));
+  $("#empty b").textContent = t(doc ? "e1" : "h1"); $("#empty span").textContent = t(doc ? "e2" : "h2");
+  if (doc) $("#chap span").textContent = $("#more").textContent = t(doc.kind + "N"); $("#type span").textContent = t("type");
+  $("#done").textContent = t("done"); $("#nb").textContent = t("newBook"); $("#nn").textContent = t("newNote");
+  $("#shelf").ariaLabel = doc ? t("back") : t("home"); $("#out").hidden = !doc; $("#out").ariaLabel = t("out"); $("#opt").ariaLabel = t("opts"); blank();
+  const B = TG()?.BackButton; if (doc) B?.show(); else B?.hide();
+}
+const blank = () => { $("#empty").hidden = sec ? span()[1] - span()[0] > 1 || state === "rec" : !!doc || $("#list").children.length > 0; };
+$("#title").oninput = () => { const v = plain($("#title")).replace(/\s+/g, " "); if (sec) sec.t = v; else doc.title = v; saveDoc(); };
 $("#title").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } };
-function add(h) { const i = { id: uid(), h, t: "" }; doc.items.push(i); const n = block(i); $("#text").append(n); blank(); n.focus(); n.scrollIntoView({ block: "center" }); }
-$("#chap").onclick = () => add(1); $("#type").onclick = () => add(0);
+$("#type").onclick = () => { const i = { id: uid(), h: 0, t: "" }; doc.items.splice(span()[1], 0, i); const n = block(i); $("#text").append(n); blank(); n.focus(); n.scrollIntoView({ block: "center" }); };
+// a new chapter goes after the open one, or at the end from the book's own page
+$("#chap").onclick = $("#more").onclick = () => leave(() => { const c = { id: uid(), h: 1, t: "" }; doc.items.splice(sec ? span()[1] : doc.items.length, 0, c); saveDoc(); go(doc, c); });
+for (const [id, kind] of [["#nb", "book"], ["#nn", "note"]]) $(id).onclick = () => { const d = newDoc(kind); go(d); $("#title").focus(); };
+$("#shelf").onclick = back;
+
+// iPhone keyboards have no key that closes them: a Done button sits just above the keyboard while writing
+const typing = () => document.activeElement?.isContentEditable;
+function placeDone() {
+  const v = window.visualViewport, d = $("#done"); d.hidden = !typing(); if (d.hidden) return;
+  const keys = v ? Math.max(0, innerHeight - v.height - v.offsetTop) : 0; // 0 when the keyboard shrinks the page itself
+  d.style.bottom = Math.max(keys, $("#dock").offsetHeight) + 10 + "px";
+}
+for (const e of ["focusin", "focusout"]) document.addEventListener(e, () => setTimeout(placeDone));
+for (const e of ["resize", "scroll"]) window.visualViewport?.addEventListener(e, placeDone);
+$("#done").onclick = () => document.activeElement?.blur();
 
 // ---------- messages above the microphone
 function note(s, { bad, label, run } = {}) { const n = $("#note"); n.className = bad ? "bad" : ""; n.replaceChildren(s); if (label) { n.append(" ", el("button", { textContent: label, onclick: run })); } }
@@ -67,6 +113,7 @@ const other = () => app.speech === "am" ? "en" : "am";
 function idle() {
   if (state === "rec" || state === "work") return;
   const m = $("#mic"); m.classList.remove("on"); m.style.removeProperty("--lv"); m.disabled = state === "load";
+  if (!sec) { if (state !== "load") note(""); return; }
   if (state === "load") { m.innerHTML = icon("get"); return; }
   const need = !have[app.speech]; m.innerHTML = icon(need ? "get" : "mic"); m.ariaLabel = need ? t("get") : t("micL");
   const swap = { label: t("swap", t(other())), run() { app.speech = other(); saveApp(); idle(); } };
@@ -143,7 +190,7 @@ function heard({ data: m }) {
   else if (m.type === "error") {
     console.error(m.text);
     for (const l of Object.values(loaded)) l.no?.(new Error(m.text));
-    if (rec) closeMic(); draft([]); sink = null; onDone = null; behind = 0;
+    if (rec) closeMic(); draft([]); sink = null; onDone = null; then = null; behind = 0;
     if (state !== "load") { state = "idle"; idle(); note(t("oops"), { bad: true }); }
   }
 }
@@ -152,6 +199,7 @@ function finished() {
   if (!got) { note(t("none"), { bad: true }); }
   if (take) { take.ids = sink.items.map(i => i.id); const l = take.lang === "am" ? "en" : "am"; if (take.n < 16000 * 600) note(got ? "" : t("none"), { label: t("again", t(l)), run: () => again(l) }); else take = null; }
   sink = null;
+  const f = then; then = null; f?.();
 }
 async function again(lang) { // the same recording in the other language; the old text stays until the new one is ready
   const k = take; if (!k || state !== "idle" || !await load(lang)) return;
@@ -161,7 +209,7 @@ async function again(lang) { // the same recording in the other language; the ol
     const now = sink.items;
     if (now.length && doc === home) {
       const at = doc.items.findIndex(i => k.ids.includes(i.id)); doc.items = doc.items.filter(i => !k.ids.includes(i.id));
-      doc.items.splice(at < 0 ? doc.items.length : at, 0, ...now); saveDoc(); render(); k.lang = lang;
+      doc.items.splice(at < 0 ? span()[1] : at, 0, ...now); saveDoc(); render(); k.lang = lang;
       finished(); return;
     }
     state = "idle"; sink = null; idle(); note(t("none"), { bad: true });
@@ -173,7 +221,7 @@ function busy() { const m = $("#mic"); m.classList.remove("on"); m.style.removeP
 // ---------- microphone
 let rec;
 async function start() {
-  const lang = app.speech; if (!await load(lang)) return;
+  const lang = app.speech, at = sec; if (!await load(lang) || sec !== at) return;
   let stream, ctx;
   state = "load"; $("#mic").disabled = true;
   try {
@@ -181,8 +229,9 @@ async function start() {
     ctx = new AudioContext(); if (ctx.state === "suspended") await ctx.resume();
     await ctx.audioWorklet.addModule("mic.js");
   } catch (e) { console.error(e); stream?.getTracks().forEach(x => x.stop()); ctx?.close(); state = "idle"; idle(); note(t(e.name === "NotAllowedError" ? "micNo" : "micBad"), { bad: true }); return; }
+  if (sec !== at) { stream.getTracks().forEach(x => x.stop()); ctx.close(); state = "idle"; idle(); return; }
   const node = new AudioWorkletNode(ctx, "mic"); rec = { stream, ctx, peak: 0, n: 0 };
-  take = { lang, parts: [], n: 0, ids: [] }; sink = newSink(doc.items.length); behind = 0;
+  take = { lang, parts: [], n: 0, ids: [] }; sink = newSink(span()[1]); behind = 0;
   worker.postMessage({ type: "start", lang });
   node.port.onmessage = ({ data: a }) => {
     if (!rec) return;
@@ -205,12 +254,15 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) stop(
 
 // ---------- a sound file, such as a saved voice message
 // No "accept" filter: iPhone greys out Voice Memos and Telegram voice files when there is one.
-async function fromFile(f) { if (!f || state !== "idle" || !await load(app.speech)) return;
+async function fromFile(f) {
+  if (!f || state !== "idle") return;
+  if (!sec) { const d = doc || newDoc("note"); go(d, secs(d).at(-1)); } // from the library: a new note
+  const at = sec; if (!await load(app.speech) || sec !== at) return;
   state = "work"; busy();
   try {
     const c = new AudioContext(); let d; try { d = await c.decodeAudioData(await f.arrayBuffer()); } finally { c.close(); }
     const off = new OfflineAudioContext(1, Math.ceil(d.duration * 16000), 16000), s = off.createBufferSource(); s.buffer = d; s.connect(off.destination); s.start();
-    const a = (await off.startRendering()).getChannelData(0).slice(); take = null; sink = newSink(doc.items.length); onDone = finished;
+    const a = (await off.startRendering()).getChannelData(0).slice(); take = null; sink = newSink(span()[1]); onDone = finished;
     worker.postMessage({ type: "file", lang: app.speech, a }, [a.buffer]);
   } catch (x) { console.error(x); state = "idle"; idle(); note(t("badFile"), { bad: true }); }
 }
@@ -221,28 +273,29 @@ const fileName = (s, ext) => (s.normalize().replace(/[^\p{L}\p{M}\p{N} _-]/gu, "
 function download(blob, name) { const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 async function pack(v) { const b = new Uint8Array(await new Response(new Blob([JSON.stringify(v)]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 async function open(s) { const b = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()); }
+const flat = () => { const many = doc.kind === "book" && secs(doc).length > 1; return doc.items.map(i => ({ h: i.h, t: i.h && many ? secName(i) : i.t })).filter(i => i.t); };
 const style = () => ({ font: app.font, size: app.size, space: app.space });
 // Telegram's built-in browser can't save files, so there the document travels to the phone's own browser inside the
 // link, after the #: that part of a link is never sent to a server. Long books are split into parts that fit.
 async function links() {
-  const out = [], LIMIT = 30000; let rest = doc.items;
+  const out = [], LIMIT = 30000; let rest = flat();
   while (rest.length) { let n = rest.length, s; for (;;) { s = await pack({ t: doc.title || t("untitled"), i: rest.slice(0, n).map(i => [i.h, i.t]), s: style(), u: app.ui }); if (s.length <= LIMIT || n === 1) break; n = Math.max(1, Math.floor(n * LIMIT / s.length * .95)); } out.push(url("./").split(/[?#]/)[0] + "#w=" + s); rest = rest.slice(n); }
   return out;
 }
-const asText = () => [doc.title || t("untitled"), ...doc.items.map(i => i.t)].join("\n\n");
+const asText = () => [doc.title || t("untitled"), ...flat().map(i => i.t)].join("\n\n");
 $("#out").onclick = async () => {
   stop(); const body = [], title = doc.title || t("untitled"); let how = "";
   const big = (label, run, soft) => el("button", { className: "big" + (soft ? " soft" : ""), textContent: label, onclick: run });
-  if (!doc.items.length) body.push(el("p", { className: "say", textContent: t("outEmpty") }));
+  if (!doc.items.some(i => i.t)) body.push(el("p", { className: "say", textContent: t("outEmpty") }));
   else {
     // iPhone: hand the finished file to the system's share sheet, without leaving Telegram. The file is made before the
     // tap, because sharing must start inside it. Telegram for Android can't take a file made on the page, so it gets links.
-    const made = new File([Docx.make({ title, items: doc.items }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const made = new File([Docx.make({ title, items: flat() }, style())], fileName(title, ".docx"), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
     let shares = false; try { shares = !!navigator.canShare?.({ files: [made] }); } catch { }
     how = TG() && shares ? "share" : TG() ? "link" : "";
     if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); } })));
     else if (how) { const l = await links(); l.forEach((u, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => TG().openLink(u)))); }
-    else body.push(big(t("word"), () => download(Docx.make({ title, items: doc.items }, style()), fileName(title, ".docx"))), big(t("txt"), () => download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")), true));
+    else body.push(big(t("word"), () => download(Docx.make({ title, items: flat() }, style()), fileName(title, ".docx"))), big(t("txt"), () => download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")), true));
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
     if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
   }
@@ -260,15 +313,6 @@ function sheet(title, body) {
   $("#dlg .in").replaceChildren(el("div", { className: "top" }, el("h3", { textContent: title }), x), ...body); if (!$("#dlg").open) $("#dlg").showModal();
 }
 $("#dlg").onclick = e => { if (e.target === $("#dlg")) $("#dlg").close(); };
-function shelf() {
-  const row = d => el("div", { className: "doc" },
-    el("button", { className: d.id === doc.id ? "now" : "", onclick() { $("#dlg").close(); openDoc(d); } }, d.title || t("untitled"), el("small", { textContent: t("words", words(d)) })),
-    el("button", { className: "icon", innerHTML: icon("bin"), ariaLabel: t("gone") + " " + d.title, onclick() {
-      localStorage.removeItem("doc:" + d.id); if (d.id === doc.id) openDoc(allDocs()[0]); $("#dlg").close();
-      note(t("gone"), { label: t("undo"), run() { store("doc:" + d.id, d); openDoc(d); } }); } }));
-  sheet(t("docs"), [...allDocs().map(row), el("button", { className: "big", textContent: t("newDoc"), onclick() { $("#dlg").close(); openDoc(); $("#title").focus(); } })]);
-}
-$("#shelf").onclick = () => { if (state === "work") return; stop(); if (state !== "work") shelf(); };
 $("#opt").onclick = () => {
   if (state === "rec" || state === "work") return;
   const pick = (k, list) => { const s = el("select", { onchange() { app[k] = typeof app[k] === "number" ? +s.value : s.value; if (k === "ui") app.picked = true; saveApp(); render(); idle(); if (k === "ui") $("#opt").onclick(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
@@ -279,11 +323,11 @@ $("#opt").onclick = () => {
 
 // ---------- start
 (async () => {
-  openDoc(read("doc:" + app.open) || allDocs()[0]);
+  go(null);
   for (const l of ["am", "en"]) have[l] = !!await cached(`models/${l}.gz`);
   idle(); await arrive();
   addEventListener("hashchange", arrive);
-  const tg = () => { const w = TG(); if (!w) return; w.ready(); w.expand(); w.disableVerticalSwipes?.(); };
+  const tg = () => { const w = TG(); if (!w) return; if (!w.mine) { w.mine = true; w.BackButton?.onClick(back); render(); } w.ready(); w.expand(); w.disableVerticalSwipes?.(); };
   tg(); addEventListener("load", tg);
   navigator.serviceWorker?.register("sw.js").catch(() => { });
 })();

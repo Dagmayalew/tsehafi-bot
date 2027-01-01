@@ -26,8 +26,7 @@ svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; s
 main { max-width: 680px; margin: 0 auto; padding: 28px 22px 230px; }
 #title { font: 700 30px/1.35 Geez, Georgia, serif; text-align: center; margin: 0 0 30px; text-wrap: balance; }
 #text { font: 400 19px/1.85 Geez, Georgia, serif; }
-#text p, #text h2 { margin: 0 0 18px; white-space: pre-wrap; border-radius: 6px; }
-#text h2 { font: 700 23px/1.5 Geez, Georgia, serif; margin: 38px 0 14px; }
+#text p { margin: 0 0 18px; white-space: pre-wrap; border-radius: 6px; }
 [contenteditable]:focus { outline: none; background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
 [contenteditable]:empty::before { content: attr(data-hint); color: var(--draft); }
 #draft { color: var(--draft); }
@@ -43,6 +42,8 @@ main { max-width: 680px; margin: 0 auto; padding: 28px 22px 230px; }
 #mic svg { width: 34px; height: 34px; }
 #mic.on { background: var(--red); }
 #mic:disabled { background: var(--line); color: var(--dim); cursor: default; }
+#done { position: fixed; right: 14px; z-index: 4; padding: 0 22px; border-radius: 22px; background: var(--ink); color: var(--page); font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { #done { display: none; } }
 dialog { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 560px; max-height: 86dvh; border-radius: 20px 20px 0 0; background: var(--page); color: var(--ink); }
 dialog::backdrop { background: #0008; }
 .in { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; max-height: 86dvh; }
@@ -54,7 +55,17 @@ dialog::backdrop { background: #0008; }
 .doc { display: flex; align-items: center; border-top: 1px solid var(--line); }
 .doc > button:first-child { flex: 1; min-width: 0; text-align: start; padding: 10px 4px; }
 .doc small { display: block; color: var(--dim); font-size: 14px; }
-.doc .now { color: var(--green); font-weight: 700; }
+.doc > button:first-child { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.doc span { flex: 1; min-width: 0; font-weight: 700; }
+.doc small { font-weight: 400; }
+i { display: flex; flex: none; } .doc i { color: var(--dim); } .doc i:first-child { color: var(--green); }
+#list h2 { font-size: 15px; color: var(--dim); margin: 26px 0 6px; } #list h2:first-child { margin-top: 0; }
+#list .doc:last-child { border-bottom: 1px solid var(--line); }
+.two { display: none; gap: 10px; max-width: 480px; margin: 0 auto; } .two .big { margin-top: 0; }
+body[data-at=home] #row, body[data-at=book] #row { display: none; }
+body[data-at=home] #at-home, body[data-at=book] #at-book { display: flex; }
+body:not([data-at=page]) #note:empty { display: none; }
+#shelf:disabled { color: inherit; cursor: default; } [hidden] { display: none !important; }
 .big { width: 100%; min-height: 54px; margin-top: 12px; border-radius: 12px; background: var(--green); color: var(--on); font-weight: 700; }
 .pick { position: relative; display: grid; place-items: center; cursor: pointer; }
 .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
@@ -66,23 +77,27 @@ dialog::backdrop { background: #0008; }
 </head>
 <body>
 <header>
-  <button id="shelf"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span></span></button>
+  <button id="shelf"></button>
   <button id="out"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/></svg></button>
   <button id="opt"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button>
 </header>
 <main>
   <h1 id="title" contenteditable="true" spellcheck="false"></h1>
   <div id="text"></div>
+  <div id="list"></div>
   <div id="empty"><b></b><span></span></div>
 </main>
 <div id="dock">
   <div id="note" role="status" aria-live="polite"></div>
+  <div class="two" id="at-home"><button class="big" id="nb"></button><button class="big soft" id="nn"></button></div>
+  <div class="two" id="at-book"><button class="big" id="more"></button></div>
   <div id="row">
     <button id="chap"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 11h8M5 17h8M18 13v6m-3-3h6"/></svg><span></span></button>
     <button id="mic" disabled></button>
     <button id="type"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span></span></button>
   </div>
 </div>
+<button id="done" hidden></button>
 <dialog id="dlg"><div class="in"></div></dialog>
 <script src="docx.js"></script>
 <script src="app.js"></script>
