@@ -1,13 +1,13 @@
 "use strict";
 const $ = s => document.querySelector(s), el = (tag, set = {}, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
 const TEXT = {
-  am: { untitled: "ርዕስ አልባ", title: "ርዕስ", chapter: "ምዕራፍ", type: "ተይብ", chHint: "የምዕራፉ ርዕስ", pHint: "እዚህ ይጻፉ…",
-    e1: "ይናገሩ፣ ይጻፋል", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን አውርድ", getNote: "{0} MB · አንድ ጊዜ ብቻ", loading: "በማውረድ ላይ… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
-    speak: "በ{0} ይናገሩ", swap: "ወደ {0} ቀይር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ለማቆም ይንኩ", finish: "እየጨረስኩ ነው…", again: "በ{0} ስማው", none: "ምንም ንግግር አልሰማሁም። ቀረብ ብለው ይሞክሩ።",
-    micNo: "ማይኩ አልተፈቀደም። በስልክዎ ምርጫዎች ውስጥ ይፍቀዱ።", micBad: "ማይኩ አልተከፈተም።", quiet: "ከማይኩ ድምፅ አይመጣም።", netNo: "ማውረድ አልተቻለም። ኢንተርኔትዎን አይተው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", full: "የስልኩ ቦታ ሞልቷል። ፋይል አውጥተው አንድ ሰነድ ያጥፉ።",
-    docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ጠፍቷል።", undo: "መልስ", out: "ፋይል ማውጣት", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ቅዳ", copied: "ተቀድቷል።", outTg: "ፋይሉ በብራውዘርዎ ውስጥ ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፉ ወደ ሌላ ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው።",
-    save: "ፋይሉን አስቀምጥ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ምርጫዎች", ui: "የአፑ ቋንቋ", speech: "የምናገረው", font: "የፋይሉ ፊደል", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረጅም ዝምታ አዲስ አንቀጽ ይሁን", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ",
-    about: "ሰነዶችዎ በዚህ ስልክ ላይ ብቻ ይቀመጣሉ። አፑን ወይም የብራውዘሩን መረጃ ካጠፉ ይጠፋሉ፤ ስለዚህ ፋይል እያወጡ ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ዝጋ", micL: "ይናገሩ", stopL: "አቁም", old: "ይህ ብራውዘር በጣም አሮጌ ነው። Chrome ወይም Safari አዘምነው ይሞክሩ።" },
+  am: { untitled: "ርእስ የሌለው ሰነድ", title: "ርእስ ይጻፉ", chapter: "ምዕራፍ", type: "በእጅ ይጻፉ", chHint: "የምዕራፉ ርእስ", pHint: "እዚህ ይጻፉ…",
+    e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
+    speak: "በ{0} ይናገሩ", swap: "ወደ {0} ይቀይሩ", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
+    micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ ሰነድ ይሰርዙ።",
+    docs: "ሰነዶች", newDoc: "አዲስ ሰነድ", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ሰነዱ ባዶ ነው። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
+    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "የድምፅ ፋይል ወደ ጽሑፍ ይቀይሩ",
+    about: "ሰነዶችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ሰነዶችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", title: "Title", chapter: "Chapter", type: "Type", chHint: "Chapter title", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Switch to {0}", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",

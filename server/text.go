@@ -2,15 +2,15 @@ package main
 
 // Everything the bot says, in Amharic and English.
 var texts = map[string][2]string{
-	"help": {"ሰላም! ድምፅ ይላኩልኝ፣ ጽሑፍ አድርጌ ወደ ሰነድዎ እጨምረዋለሁ።\n\n🎙 ድምፅ ይላኩ → ጽሑፍ ይሆናል\n⌨️ ጽሑፍ ይላኩ → እንዳለ ይጨመራል\n✏️ ለማረም፦ ለጽሑፉ መልስ (reply) ትክክለኛውን ይላኩ\n\n/new አዲስ ሰነድ\n/chapter አዲስ ምዕራፍ\n/export ፋይል ማውጣት\n/docs ሰነዶቼ\n/view ሰነዱን ማየት\n/rename ርዕስ መቀየር\n/undo የመጨረሻውን ማጥፋት\n/settings ምርጫዎች\n/privacy የእርስዎ መረጃ",
+	"help": {"ሰላም! ድምፅ ይላኩልኝ፣ ጽሑፍ አድርጌ ወደ ሰነድዎ እጨምረዋለሁ።\n\n🎙 ድምፅ ይላኩ → ጽሑፍ ይሆናል\n⌨️ ጽሑፍ ይላኩ → እንዳለ ይጨመራል\n✏️ ለማረም፦ ለጽሑፉ መልስ (reply) ትክክለኛውን ይላኩ\n\n/new አዲስ ሰነድ\n/chapter አዲስ ምዕራፍ\n/export ፋይል ማውጣት\n/docs ሰነዶቼ\n/view ሰነዱን ማየት\n/rename ርእስ መቀየር\n/undo የመጨረሻውን ማጥፋት\n/settings ምርጫዎች\n/privacy የእርስዎ መረጃ",
 		"Hello! Send me a voice message and I'll add it to your document as text.\n\n🎙 Send voice → it becomes text\n⌨️ Send text → added as it is\n✏️ To correct: reply to a passage with the right text\n\n/new New document\n/chapter New chapter\n/export Get the file\n/docs My documents\n/view Read the document\n/rename Change the title\n/undo Remove the last passage\n/settings Options\n/privacy Your data"},
-	"untitled":  {"ርዕስ አልባ", "Untitled"},
-	"askNew":    {"የአዲሱ ሰነድ ርዕስ ምን ይሁን?", "What is the new document's title?"},
-	"askChap":   {"የምዕራፉ ርዕስ ምን ይሁን?", "What is the chapter's title?"},
-	"askName":   {"አዲሱ ርዕስ ምን ይሁን?", "What is the new title?"},
+	"untitled":  {"ርእስ አልባ", "Untitled"},
+	"askNew":    {"የአዲሱ ሰነድ ርእስ ምን ይሁን?", "What is the new document's title?"},
+	"askChap":   {"የምዕራፉ ርእስ ምን ይሁን?", "What is the chapter's title?"},
+	"askName":   {"አዲሱ ርእስ ምን ይሁን?", "What is the new title?"},
 	"made":      {"📄 «%s» ተከፍቷል። ድምፅ ይላኩ።", "📄 “%s” is open. Send a voice message."},
 	"chapter":   {"📑 ምዕራፍ፦ %s", "📑 Chapter: %s"},
-	"renamed":   {"ርዕሱ «%s» ሆኗል።", "The title is now “%s”."},
+	"renamed":   {"ርእሱ «%s» ሆኗል።", "The title is now “%s”."},
 	"working":   {"⏳ እየሰማሁ ነው…", "⏳ Listening…"},
 	"none":      {"ምንም ንግግር አልሰማሁም። ቀረብ ብለው ይሞክሩ።", "I didn't hear any speech. Try closer to the microphone."},
 	"failed":    {"ይቅርታ፣ አልተሳካም። እንደገና ይላኩት።", "Sorry, that didn't work. Please send it again."},
