@@ -13,10 +13,10 @@ const Burn = (() => {
     try { const ready = wait(v, "loadedmetadata"); v.src = src; v.load(); await ready; if (!v.videoWidth) throw new Error("video"); await document.fonts.load("700 40px Geez", "ሀ"); } catch (e) { close(); throw e; }
     const k = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight), 1080 / Math.min(v.videoWidth, v.videoHeight)), even = n => Math.round(n * k / 2) * 2;
     const W = canvas.width = even(v.videoWidth), H = canvas.height = even(v.videoHeight);
-    const cue = s => lines.find((l, i) => { const n = lines[i + 1]?.at[0] ?? 1e9; return s >= l.at[0] && s < (n - l.at[1] < .5 ? n : l.at[1]); }); // short gaps don't flicker
+    const cue = (s, l = lines) => l.find((x, i) => { const n = l[i + 1]?.at[0] ?? 1e9; return s >= x.at[0] && s < (n - x.at[1] < .5 ? n : x.at[1]); }); // short gaps don't flicker
     const draw = s => { g.drawImage(v, 0, 0, W, H); words(g, W, H, s); };
-    function words(g, W, H, s) {
-      const l = cue(s); if (!l) return;
+    function words(g, W, H, s, list) {
+      const l = cue(s, list); if (!l) return;
       const px = Math.round(Math.min(W, H * .75) * [.055, .07, .09][look.size - 1]); g.font = `700 ${px}px Geez, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
       const rows = [""]; for (const w of l.t.split(/\s+/)) { const x = rows.at(-1) ? rows.at(-1) + " " + w : w; if (g.measureText(x).width > W * .84 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = x; }
       const mid = H * (look.place === "mid" ? .5 : .74); g.lineWidth = px * .24; g.strokeStyle = "#000"; g.fillStyle = "#fff"; // above TikTok's own caption and buttons
@@ -25,11 +25,14 @@ const Burn = (() => {
     const first = lines[0] ? (lines[0].at[0] + lines[0].at[1]) / 2 : 0;
     const peek = async () => { if (job) return; if (Math.abs(v.currentTime - first) > .01) { const s = wait(v, "seeked"); v.currentTime = Math.min(first, v.duration - .05); await s; } draw(first); };
     let fast = await Movie.plan(file); if (gone) throw new Error("stopped");
-    async function make(step) {
+    /** What cutting the silences would take out, or null when it can't be done here. */
+    async function silences() { const T = fast?.k.soun, a = T && await Mp4.sound(file); return a ? Cuts.fit(T, Cuts.find(a, lines)) : null; }
+    async function make(step, cut) {
       if (!fast) return record(step);
       let lock; try { lock = await navigator.wakeLock?.request("screen"); } catch { }
       let on = true; job = () => { on = false; };
-      try { const b = await Movie.make(file, fast, (g, s) => words(g, fast.w, fast.h, s), step, () => on); close(); return b; }
+      if (!cut?.cuts.length) cut = null; const wait = fast.k.soun?.delay || 0, list = cut ? lines.map(l => ({ t: l.t, at: l.at.map(x => cut.shift(x + wait)) })) : lines;
+      try { const b = await Movie.make(file, fast, (g, s) => words(g, fast.w, fast.h, s, list), step, () => on, cut); close(); return b; }
       catch (e) { if (!on) throw e; console.error(e); fast = null; job = null; throw new Error("again"); } // the next tap records instead
       finally { lock?.release(); }
     }
@@ -51,7 +54,7 @@ const Burn = (() => {
         });
       } finally { lock?.release(); stream.getTracks().forEach(x => x.stop()); sound.close(); close(); }
     }
-    return { canvas, peek, make, close, slow: () => !fast };
+    return { canvas, peek, make, close, slow: () => !fast, silences, sound: !!fast?.k.soun };
   }
   return { open, type };
 })();

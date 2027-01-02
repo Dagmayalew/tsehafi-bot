@@ -73,16 +73,20 @@ const Movie = (() => {
           box("stbl", box("stsd", u32(0, 1), T.entry), box("stts", u32(0, st.length), st.map(r => u32(...r))), cs ? box("ctts", u32(0x1000000, cs.length), cs.map(([n, v]) => u32(n, v >>> 0))) : [], T.keys ? box("stss", u32(0, T.keys.length), T.keys.map(k => u32(k))) : [],
             box("stsc", u32(0, T.groups.length), T.groups.map((n, i) => u32(i + 1, n, 1))), box("stsz", u32(0, 0, T.sizes.length), T.sizes.map(n => u32(n))), box("co64", u32(0, offs.length), offs.map(o => u32(Math.floor(o / 2 ** 32), o >>> 0)))))));
   }
-  /** draw(ctx, seconds) adds to the frame. Returns an MP4 Blob. */
-  async function make(f, p, draw, step, live) {
+  /** draw(ctx, seconds) adds to the frame. cut, from Cuts.fit, leaves parts out; the seconds are then those of the new video. Returns an MP4 Blob. */
+  async function make(f, p, draw, step, live, cut) {
     const { v, k, w, h } = p, canvas = new OffscreenCanvas(w, h), g = canvas.getContext("2d", { alpha: false }); g.imageSmoothingQuality = "high";
-    const got = []; let desc, bad, done = 0, last = -1e9; const from = v.skip / v.ts, stopAt = v.length ? v.length + .001 : Infinity;
+    const got = []; let desc, bad, done = 0, last = -1e9; const from = v.skip / v.ts, stopAt = v.length ? v.length + .001 : Infinity, wait = cut ? 0 : v.delay;
+    // the picture on screen where a cut ends may have begun inside it: that one is shown right after the cut
+    const hold = new Map(); if (cut) { const l = v.samples.map(s => Math.round(s.t / v.ts * 1e6)).sort((a, b) => a - b), when = x => x / 1e6 - from + v.delay; for (const [a, b, last] of cut.cuts) { const i = last ? -1 : l.findLastIndex(x => when(x) <= b); if (i >= 0 && when(l[i]) >= a && when(l[i + 1] ?? Infinity) - b > .005) hold.set(l[i], b); } }
+    const place = (stamp, s) => { if (!cut) return s; if (hold.has(stamp)) return cut.shift(hold.get(stamp)); s += v.delay; return cut.cuts.some(([a, b, last]) => s >= a && (s < b || last)) ? null : cut.shift(s); }; // null: cut out
     const enc = new VideoEncoder({ error: e => { bad ||= e; }, output(c, meta) { if (meta?.decoderConfig?.description) desc ||= new Uint8Array(ArrayBuffer.isView(meta.decoderConfig.description) ? meta.decoderConfig.description.buffer.slice(meta.decoderConfig.description.byteOffset, meta.decoderConfig.description.byteOffset + meta.decoderConfig.description.byteLength) : meta.decoderConfig.description); const b = new Uint8Array(c.byteLength); c.copyTo(b); got.push({ b: new Blob([b]), n: b.length, t: c.timestamp, key: c.type === "key" }); } });
     const dec = new VideoDecoder({ error: e => { bad ||= e; }, output(fr) {
       try {
         const s = fr.timestamp / 1e6 - from; if (bad || s < -.0005 || s > stopAt) return;
-        g.save(); g.translate(w / 2, h / 2); g.rotate(v.turn * Math.PI / 180); const [x, y] = v.turn % 180 ? [h, w] : [w, h]; g.drawImage(fr, -x / 2, -y / 2, x, y); g.restore(); draw(g, s + v.delay);
-        const o = new VideoFrame(canvas, { timestamp: Math.round(Math.max(0, s) * 1e6) }), key = s - last >= 2; if (key) last = s; enc.encode(o, { keyFrame: key }); o.close(); step(++done / v.samples.length);
+        const to = place(fr.timestamp, s); done++; if (to === null) return;
+        g.save(); g.translate(w / 2, h / 2); g.rotate(v.turn * Math.PI / 180); const [x, y] = v.turn % 180 ? [h, w] : [w, h]; g.drawImage(fr, -x / 2, -y / 2, x, y); g.restore(); draw(g, to + wait);
+        const o = new VideoFrame(canvas, { timestamp: Math.round(Math.max(0, to) * 1e6) }), key = to - last >= 2; if (key) last = to; enc.encode(o, { keyFrame: key }); o.close(); step(done / v.samples.length);
       } catch (e) { bad ||= e; } finally { fr.close(); }
     } });
     const rest = () => new Promise(r => setTimeout(r, 4));
@@ -92,12 +96,12 @@ const Movie = (() => {
       await dec.flush(); await enc.flush(); if (bad) throw bad; if (!got.length || !desc) throw new Error("nothing came out");
     } finally { for (const c of [dec, enc]) if (c.state !== "closed") c.close(); }
     const ts = 90000, at = got.map(c => Math.round(c.t * .09)), order = [...at].sort((a, b) => a - b), t0 = order[0], n = at.length, typical = n > 1 ? Math.round((order[n - 1] - t0) / (n - 1)) : 3000;
-    const V = { ts, w, h, sizes: got.map(c => c.n), durs: order.map((x, i) => i + 1 < n ? order[i + 1] - x : typical), cts: at.map((x, i) => x - order[i]), keys: got.flatMap((c, i) => c.key ? [i + 1] : []), delay: v.delay + t0 / ts, skip: 0, blobs: got.map(c => c.b), groups: [], start: [] };
+    const V = { ts, w, h, sizes: got.map(c => c.n), durs: order.map((x, i) => i + 1 < n ? order[i + 1] - x : typical), cts: at.map((x, i) => x - order[i]), keys: got.flatMap((c, i) => c.key ? [i + 1] : []), delay: wait + t0 / ts, skip: 0, blobs: got.map(c => c.b), groups: [], start: [] };
     V.entry = box("avc1", Z(6), u16(1), Z(16), u16(w, h), u32(0x480000, 0x480000, 0), u16(1), Z(32), u16(24, 0xFFFF), box("avcC", desc), box("colr", "nclx", u16(1, 1, 1), Z(1)));
     const tracks = [V], a = k.soun;
     if (a) {
-      const A = { ts: a.ts, sizes: a.samples.map(s => s.n), durs: a.samples.map(s => s.d), delay: a.delay, skip: a.skip, blobs: [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
-      for (const ch of a.chunks) { let o = ch.at; for (const s of ch.l) { A.blobs.push(f.slice(o, o + s.n)); o += s.n; } } // the original bytes
+      const left = l => cut ? l.filter((_, i) => !cut.drop.has(i)) : l, A = { ts: a.ts, sizes: left(a.samples).map(s => s.n), durs: left(a.samples).map(s => s.d), delay: a.delay, skip: a.skip, blobs: [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
+      for (const ch of a.chunks) { let o = ch.at; for (const s of ch.l) { A.blobs.push(f.slice(o, o + s.n)); o += s.n; } } A.blobs = left(A.blobs); // the original bytes
       const avg = Math.round(a.bytes * 8 / a.secs); A.entry = box("mp4a", Z(6), u16(1), Z(8), u16(c.ch === 7 ? 8 : c.ch, 16, 0, 0), u32(a.ts < 65536 ? a.ts * 65536 : 0), box("esds", u32(0), tag(3, u16(1), Z(1), tag(4, new Uint8Array([0x40, 0x15, 0, 0, 0]), u32(avg, avg), tag(5, c.raw)), tag(6, new Uint8Array([2])))));
       tracks.push(A);
     }
