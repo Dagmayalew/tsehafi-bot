@@ -38,8 +38,9 @@ const Movie = (() => {
     }
     return out;
   }
-  async function* data(f, T) { // every sample's bytes, a little of the file at a time
-    for (let i = 0; i < T.chunks.length; i += 8) { const set = T.chunks.slice(i, i + 8), got = await Promise.all(set.map(c => f.slice(c.at, c.at + c.n).arrayBuffer())); for (let j = 0; j < set.length; j++) { let p = 0; for (const s of set[j].l) { yield [s, new Uint8Array(got[j], p, s.n)]; p += s.n; } } }
+  async function* data(f, T, from) { // every sample's bytes, a little of the file at a time; from: a sample to start at
+    let skip = from ? T.samples.indexOf(from) : 0, i = 0; while (skip >= T.chunks[i]?.l.length) skip -= T.chunks[i++].l.length;
+    for (; i < T.chunks.length; i += 8) { const set = T.chunks.slice(i, i + 8), got = await Promise.all(set.map(c => f.slice(c.at, c.at + c.n).arrayBuffer())); for (let j = 0; j < set.length; j++) { let p = 0; for (const s of set[j].l) { if (skip) skip--; else yield [s, new Uint8Array(got[j], p, s.n)]; p += s.n; } } }
   }
   /** What to use for this file, or null when this phone or file can't do it. */
   async function plan(f) {
@@ -65,7 +66,7 @@ const Movie = (() => {
   const box = (k, ...l) => { const b = B(...l); return B(u32(b.length + 8), k, b); }, runs = l => { const o = []; for (const v of l) if (o.length && o.at(-1)[1] === v) o.at(-1)[0]++; else o.push([1, v]); return o; }, Z = n => new Uint8Array(n);
   const ONE = u32(0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000);
   function trak(id, T, offs) { // T: {ts, sizes, durs, cts?, keys?, entry, groups, delay, skip, w, h}
-    const total = T.durs.reduce((a, b) => a + b, 0), shown = Math.round((total - T.skip) / T.ts * 1000), wait = Math.round(T.delay * 1000), snd = !T.w;
+    const total = T.durs.reduce((a, b) => a + b, 0), shown = Math.round((T.shown ?? (total - T.skip) / T.ts) * 1000), wait = Math.round(T.delay * 1000), snd = !T.w;
     const edits = [...(wait > 0 ? [u32(wait, 0xFFFFFFFF, 0x10000)] : []), u32(shown, T.skip, 0x10000)], st = runs(T.durs), cs = T.cts?.some(x => x) ? runs(T.cts) : null;
     return box("trak", box("tkhd", u32(7, 0, 0, id, 0, shown + wait, 0, 0), u16(0, snd ? 1 : 0, snd ? 0x100 : 0, 0), ONE, u32((T.w || 0) * 65536, (T.h || 0) * 65536)), box("edts", box("elst", u32(0, edits.length), edits)),
       box("mdia", box("mdhd", u32(0, 0, 0, T.ts, total), u16(0x55C4, 0)), box("hdlr", u32(0, 0), snd ? "soun" : "vide", Z(12), snd ? "Sound\0" : "Video\0"),
@@ -73,8 +74,8 @@ const Movie = (() => {
           box("stbl", box("stsd", u32(0, 1), T.entry), box("stts", u32(0, st.length), st.map(r => u32(...r))), cs ? box("ctts", u32(0x1000000, cs.length), cs.map(([n, v]) => u32(n, v >>> 0))) : [], T.keys ? box("stss", u32(0, T.keys.length), T.keys.map(k => u32(k))) : [],
             box("stsc", u32(0, T.groups.length), T.groups.map((n, i) => u32(i + 1, n, 1))), box("stsz", u32(0, 0, T.sizes.length), T.sizes.map(n => u32(n))), box("co64", u32(0, offs.length), offs.map(o => u32(Math.floor(o / 2 ** 32), o >>> 0)))))));
   }
-  /** draw(ctx, seconds) adds to the frame. cut, from Cuts.fit, leaves parts out; the seconds are then those of the new video. Returns an MP4 Blob. */
-  async function make(f, p, draw, step, live, cut) {
+  /** draw(ctx, seconds) adds to the frame. cut, from Cuts.fit, leaves parts out; the seconds are then those of the new video. snd, from Sound.make, goes in place of the original sound. Returns an MP4 Blob. */
+  async function make(f, p, draw, step, live, cut, snd) {
     const { v, k, w, h } = p, canvas = new OffscreenCanvas(w, h), g = canvas.getContext("2d", { alpha: false }); g.imageSmoothingQuality = "high";
     const got = []; let desc, bad, done = 0, last = -1e9; const from = v.skip / v.ts, stopAt = v.length ? v.length + .001 : Infinity, wait = cut ? 0 : v.delay;
     // the picture on screen where a cut ends may have begun inside it: that one is shown right after the cut
@@ -98,16 +99,16 @@ const Movie = (() => {
     const ts = 90000, at = got.map(c => Math.round(c.t * .09)), order = [...at].sort((a, b) => a - b), t0 = order[0], n = at.length, typical = n > 1 ? Math.round((order[n - 1] - t0) / (n - 1)) : 3000;
     const V = { ts, w, h, sizes: got.map(c => c.n), durs: order.map((x, i) => i + 1 < n ? order[i + 1] - x : typical), cts: at.map((x, i) => x - order[i]), keys: got.flatMap((c, i) => c.key ? [i + 1] : []), delay: wait + t0 / ts, skip: 0, blobs: got.map(c => c.b), groups: [], start: [] };
     V.entry = box("avc1", Z(6), u16(1), Z(16), u16(w, h), u32(0x480000, 0x480000, 0), u16(1), Z(32), u16(24, 0xFFFF), box("avcC", desc), box("colr", "nclx", u16(1, 1, 1), Z(1)));
-    const tracks = [V], a = k.soun;
+    const tracks = [V], a = snd || k.soun;
     if (a) {
-      const left = l => cut ? l.filter((_, i) => !cut.drop.has(i)) : l, A = { ts: a.ts, sizes: left(a.samples).map(s => s.n), durs: left(a.samples).map(s => s.d), delay: a.delay, skip: a.skip, blobs: [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
-      for (const ch of a.chunks) { let o = ch.at; for (const s of ch.l) { A.blobs.push(f.slice(o, o + s.n)); o += s.n; } } A.blobs = left(A.blobs); // the original bytes
+      const left = l => cut && !snd ? l.filter((_, i) => !cut.drop.has(i)) : l, A = { ts: a.ts, sizes: left(a.samples).map(s => s.n), durs: left(a.samples).map(s => s.d), delay: a.delay, skip: a.skip, shown: a.shown, blobs: snd?.blobs || [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
+      if (!snd) for (const ch of a.chunks) { let o = ch.at; for (const s of ch.l) { A.blobs.push(f.slice(o, o + s.n)); o += s.n; } } A.blobs = left(A.blobs); // the original bytes
       const avg = Math.round(a.bytes * 8 / a.secs); A.entry = box("mp4a", Z(6), u16(1), Z(8), u16(c.ch === 7 ? 8 : c.ch, 16, 0, 0), u32(a.ts < 65536 ? a.ts * 65536 : 0), box("esds", u32(0), tag(3, u16(1), Z(1), tag(4, new Uint8Array([0x40, 0x15, 0, 0, 0]), u32(avg, avg), tag(5, c.raw)), tag(6, new Uint8Array([2])))));
       tracks.push(A);
     }
     // the picture and the sound alternate, a second of each
     const plan = []; for (const T of tracks) { T.i = 0; T.t = 0; } for (let s = 1; tracks.some(T => T.i < T.sizes.length); s++) for (const T of tracks) { const i = T.i; let n = 0; while (T.i < T.sizes.length && T.t < s * T.ts) { T.t += T.durs[T.i]; n += T.sizes[T.i++]; } if (T.i > i) { T.groups.push(T.i - i); plan.push([T, n, T.blobs.slice(i, T.i)]); } }
-    const ms = Math.round(Math.max(...tracks.map(T => T.delay + (T.durs.reduce((x, y) => x + y, 0) - T.skip) / T.ts)) * 1000), head = box("ftyp", "isom", u32(512), "isomiso2avc1mp41");
+    const ms = Math.round(Math.max(...tracks.map(T => T.delay + (T.shown ?? (T.durs.reduce((x, y) => x + y, 0) - T.skip) / T.ts))) * 1000), head = box("ftyp", "isom", u32(512), "isomiso2avc1mp41");
     const moov = base => { const offs = tracks.map(() => []); let o = base; for (const [T, n] of plan) { offs[tracks.indexOf(T)].push(o); o += n; } return box("moov", box("mvhd", u32(0, 0, 0, 1000, ms, 0x10000), u16(0x100, 0), Z(8), ONE, Z(24), u32(tracks.length + 1)), tracks.map((T, i) => trak(i + 1, T, offs[i]))); };
     const size = plan.reduce((x, p) => x + p[1], 0), m = moov(head.length + moov(0).length + 16);
     return new Blob([head, m, u32(1), "mdat", u32(Math.floor((size + 16) / 2 ** 32), (size + 16) >>> 0), ...plan.flatMap(p => p[2])], { type: "video/mp4" });

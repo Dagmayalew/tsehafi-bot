@@ -2,6 +2,7 @@
 const $ = s => document.querySelector(s), el = (tag, set = {}, ...kids) => { const e = Object.assign(document.createElement(tag), set); e.append(...kids); return e; };
 const TEXT = {
   am: { untitled: "ርእስ የሌለው", bookT: "የመጽሐፉ ርእስ", noteT: "የማስታወሻው ርእስ", bookS: "ምዕራፍ {0}", noteS: "ገጽ {0}", bookN: "አዲስ ምዕራፍ", noteN: "አዲስ ገጽ", type: "በእጅ ይጻፉ", pHint: "እዚህ ይጻፉ…",
+    music: "የጀርባ ሙዚቃ", musPick: "ፋይል ይምረጡ", musOff: "ሙዚቃውን ያስወግዱ", musVol: "የሙዚቃው መጠን", musVols: "ዝቅተኛ|መካከለኛ|ከፍተኛ", musSay: "ሰው ሲናገር ሙዚቃው ዝቅ ይላል፤ አጭር ከሆነ እንደገና ይጀምራል፤ መጨረሻ ላይ ቀስ እያለ ይጠፋል።", musBad: "ይህን የሙዚቃ ፋይል መክፈት አልተቻለም።", musNo: "ሙዚቃ ለመጨመር አዲስ የብራውዘር ስሪት ያስፈልጋል፤ በiPhone ላይ iOS 26 ያስፈልጋል።", musLost: "ሙዚቃውና የድምፅ ማጽዳቱ ግን አይካተቱም።", clean: "ድምፅን ያጽዱ", cleanKinds: "አይጽዳ|ራሱ ይምረጥ|ለቆዩ ስልኮች|ጠንካራ", before: "በፊት", after: "በኋላ", halt: "ያቁሙ", prep: "እየተዘጋጀ ነው…", sndNo: "ድምፁን ማዘጋጀት አልተቻለም። እንደገና ይሞክሩ፣ ወይም ያለ ሙዚቃ ይሥሩት።", stayMix: "ድምፁ እንደገና ተቀናብሮ ይቀመጣል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።",
     e1: "እርስዎ ይናገሩ፣ እኔ እጽፋለሁ", e2: "ማይኩን ነክተው ይናገሩ። ድምፅዎ ከስልክዎ አይወጣም።", get: "የድምፅ ሞዴሉን ያውርዱ", getNote: "{0} MB፣ አንድ ጊዜ ብቻ", loading: "እየወረደ ነው… {0}%", opening: "ሞዴሉ እየተከፈተ ነው…",
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። ድምፅ ያለው የድምፅ ወይም የቪዲዮ ፋይል ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
@@ -9,6 +10,7 @@ const TEXT = {
     save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።", burn: "ጽሑፍ ያለበት ቪዲዮ", capSize: "የጽሑፍ መጠን", capPlace: "የጽሑፍ ቦታ", low: "ከታች", mid: "መሐል", cutSil: "ዝምታዎችን ይቁረጡ", cutWait: "ዝምታዎችን እየፈለግሁ ነው…", cutSecs: "ቪዲዮው በ{0} ሰከንድ ያጥራል።", cutNone: "የሚቆረጥ ዝምታ የለም።", cutNo: "በዚህ ቪዲዮ ላይ ዝምታዎችን መቁረጥ አይቻልም።", cutKept: "ዝምታዎቹ ግን አይቆረጡም።", sizes: "ትንሽ|መካከለኛ|ትልቅ", make: "ቪዲዮውን ይሥሩ", making: "እየተሠራ ነው… {0}%", stay: "ድምፅዎ እንዳለ ይቀመጣል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", staySlow: "ይህ ስልክ ቪዲዮውን እያጫወተ ነው የሚሠራው፤ ድምፁም ምስሉም ጥራታቸው ሊቀንስ ይችላል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", again2: "አልተሳካም። እንደገና ይንኩ፤ አሁን በሌላ መንገድ ይሠራል፣ ጥራቱ ግን ሊቀንስ ይችላል።", saveVid: "ቪዲዮውን ያስቀምጡ", burnNo: "ይህ ስልክ ቪዲዮውን መሥራት አልቻለም። SRT ፋይሉን ይጠቀሙ።", burnHid: "ገጹ ስለተዘጋ ተቋርጧል። እንደገና ይሞክሩ።", burnTg: "የአንድሮይድ ቴሌግራም ቪዲዮ ማስቀመጥ አይችልም። አፑን በብራውዘር ከፍተው ቪዲዮውን እዚያ ይምረጡ።", inBrowser: "በብራውዘር ክፈት",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
+    music: "Background music", musPick: "Choose a file", musOff: "Remove the music", musVol: "Music volume", musVols: "Soft|Medium|Loud", musSay: "It gets quieter when someone speaks, starts over if it's short, and fades out at the end.", musBad: "This music file couldn't be opened.", musNo: "Adding music needs a newer browser; on iPhone it needs iOS 26.", musLost: "The music and voice clean-up will be left out.", clean: "Clean up the voice", cleanKinds: "Off|Automatic|For older phones|Stronger", before: "Before", after: "After", halt: "Stop", prep: "Getting ready…", sndNo: "The sound couldn't be made. Try again, or make it without music.", stayMix: "The sound is mixed and saved again. Keep this page open until it ends.",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose an audio or video file that has sound.", full: "This phone's storage is full. Get your file, then delete a book or note.",
@@ -23,7 +25,7 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", capSize: 2, capPlace: "low", cutSil: false, open: "", sec: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", capSize: 2, capPlace: "low", cutSil: false, musVol: 2, clean: "", open: "", sec: "", ...read("app", {}) };
 if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
 // Three places: the library (no doc), a book or note (doc, no sec), and one chapter or page (sec).
 // A chapter is a heading in doc.items plus everything up to the next heading.
@@ -317,17 +319,17 @@ function burn(file, lines) {
   const big = (label, run, soft) => el("button", { className: "big" + (soft ? " soft" : ""), textContent: label, onclick: run }), say = el("p", { className: "say", textContent: t("stay") }), box = el("div", { className: "film" });
   const fail = e => { console.error(e); say.textContent = t(e.message === "hidden" ? "burnHid" : "burnNo"); say.style.color = "var(--red)"; go.hidden = true; sets.forEach(x => { x.hidden = true; }); };
   let film, cut, closed = false; const go = big(t("make"), async () => {
-    go.disabled = true; sets.forEach(x => { x.hidden = true; }); const use = app.cutSil ? cut : null;
+    go.disabled = true; const use = app.cutSil ? cut : null, mixed = mix.want(), seen = sets.filter(x => !x.hidden); mix.stop(); sets.forEach(x => { x.hidden = true; });
     try {
-      const b = await film.make(p => { go.textContent = t("making", Math.min(99, Math.round(p * 100))); }, use), ext = b.type.includes("mp4") ? ".mp4" : ".webm", made = new File([b], fileName(sec?.t || doc?.title || "video", ext), { type: b.type });
+      const b = await film.make(p => { go.textContent = t("making", Math.min(99, Math.round(p * 100))); }, use, mixed), ext = b.type.includes("mp4") ? ".mp4" : ".webm", made = new File([b], fileName(sec?.t || doc?.title || "video", ext), { type: b.type });
       let can = false; try { can = !!navigator.canShare?.({ files: [made] }); } catch { }
       say.hidden = true; go.replaceWith(big(t("saveVid"), () => { if (can && (TG() || /iPhone|iPad/.test(navigator.userAgent))) navigator.share({ files: [made] }).catch(e => { if (e.name !== "AbortError") fail(e); }); else download(made, made.name); }));
-    } catch (e) { if (closed) return; if (e.message === "again") { go.disabled = false; go.textContent = t("make"); say.textContent = t("again2") + (use?.cuts.length ? " " + t("cutKept") : ""); return; } fail(e); }
+    } catch (e) { if (closed) return; if (e.message === "sound") { go.disabled = false; go.textContent = t("make"); seen.forEach(x => { x.hidden = false; }); say.textContent = t("sndNo"); return; } if (e.message === "again") { go.disabled = false; go.textContent = t("make"); say.textContent = t("again2") + (use?.cuts.length ? " " + t("cutKept") : "") + (mixed ? " " + t("musLost") : ""); return; } fail(e); }
   }); go.disabled = true;
   const pick = (k, list) => { const s = el("select", { onchange() { app[k] = k === "capSize" ? +s.value : s.value; saveApp(); look[k === "capSize" ? "size" : "place"] = app[k]; film?.peek(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
   const look = { size: app.capSize, place: app.capPlace }, sets = [pick("capSize", t("sizes").split("|").map((l, i) => [i + 1, l])), pick("capPlace", [["low", t("low")], ["mid", t("mid")]])];
   // looked for only when it's switched on; "cut" stays for the next switch
-  const gone = el("p", { className: "say", hidden: true }), tick = el("input", { type: "checkbox", checked: app.cutSil, onchange() { app.cutSil = tick.checked; saveApp(); quiet(); } }), row = el("label", { className: "set", hidden: true }, t("cutSil"), tick); sets.push(row, gone);
+  const gone = el("p", { className: "say", hidden: true }), tick = el("input", { type: "checkbox", checked: app.cutSil, onchange() { app.cutSil = tick.checked; saveApp(); quiet(); } }), row = el("label", { className: "set", hidden: true }, t("cutSil"), tick), mix = soundRows(on => { say.textContent = t(on ? "stayMix" : "stay"); }); sets.push(row, gone, ...mix.rows);
   async function quiet() {
     gone.hidden = !app.cutSil; if (!app.cutSil || cut) return;
     go.disabled = tick.disabled = true; gone.textContent = t("cutWait");
@@ -335,9 +337,9 @@ function burn(file, lines) {
     if (closed) return; go.disabled = false; tick.disabled = !cut; if (!cut) tick.checked = false;
     gone.textContent = !cut ? t("cutNo") : cut.secs < .05 ? t("cutNone") : t("cutSecs", cut.secs < 10 ? cut.secs.toFixed(1) : Math.round(cut.secs));
   }
-  sheet(t("burn"), [box, ...sets, go, say]); $("#dlg").addEventListener("close", () => { closed = true; film?.close(); }, { once: true });
+  sheet(t("burn"), [box, ...sets, go, say]); $("#dlg").addEventListener("close", () => { closed = true; mix.stop(); film?.close(); }, { once: true });
   if (!Burn.type() && typeof VideoEncoder === "undefined") return fail(new Error("old"));
-  Burn.open(file, lines, look).then(async f => { if (closed) return f.close(); film = f; box.append(f.canvas); if (f.slow()) say.textContent = t("staySlow"); go.disabled = false; if (!f.slow() && f.sound) { row.hidden = false; quiet(); } await f.peek(); }).catch(fail);
+  Burn.open(file, lines, look).then(async f => { if (closed) return f.close(); film = f; box.append(f.canvas); if (f.slow()) say.textContent = t("staySlow"); go.disabled = false; if (!f.slow() && f.sound) { row.hidden = false; quiet(); } mix.start(f).catch(console.warn); await f.peek(); }).catch(fail);
 }
 
 // ---------- files out

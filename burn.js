@@ -27,12 +27,13 @@ const Burn = (() => {
     let fast = await Movie.plan(file); if (gone) throw new Error("stopped");
     /** What cutting the silences would take out, or null when it can't be done here. */
     async function silences() { const T = fast?.k.soun, a = T && await Mp4.sound(file); return a ? Cuts.fit(T, Cuts.find(a, lines)) : null; }
-    async function make(step, cut) {
+    async function make(step, cut, mix) { // mix: {music, vol, clean} makes the sound anew
       if (!fast) return record(step);
       let lock; try { lock = await navigator.wakeLock?.request("screen"); } catch { }
       let on = true; job = () => { on = false; };
       if (!cut?.cuts.length) cut = null; const wait = fast.k.soun?.delay || 0, list = cut ? lines.map(l => ({ t: l.t, at: l.at.map(x => cut.shift(x + wait)) })) : lines;
-      try { const b = await Movie.make(file, fast, (g, s) => words(g, fast.w, fast.h, s, list), step, () => on, cut); close(); return b; }
+      let snd; if (mix) try { snd = await Sound.make(file, fast.k, { ...mix, lines, cut }, p => step(p * .2), () => on); } catch (e) { lock?.release(); job = null; if (on) { console.error(e); throw new Error("sound"); } throw e; }
+      try { const b = await Movie.make(file, fast, (g, s) => words(g, fast.w, fast.h, s, list), snd ? p => step(.2 + p * .8) : step, () => on, cut, snd); close(); return b; }
       catch (e) { if (!on) throw e; console.error(e); fast = null; job = null; throw new Error("again"); } // the next tap records instead
       finally { lock?.release(); }
     }
@@ -54,7 +55,8 @@ const Burn = (() => {
         });
       } finally { lock?.release(); stream.getTracks().forEach(x => x.stop()); sound.close(); close(); }
     }
-    return { canvas, peek, make, close, slow: () => !fast, silences, sound: !!fast?.k.soun };
+    return { canvas, peek, make, close, slow: () => !fast, silences, sound: !!fast?.k.soun,
+      tune: (f, clean) => Sound.open(f, fast.k, clean), listen: mix => Sound.sample(file, fast.k, { ...mix, lines }, Math.max(0, (lines[0]?.at[0] || 0) - 2), 12) };
   }
   return { open, type };
 })();
