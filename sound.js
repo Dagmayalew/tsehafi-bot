@@ -74,16 +74,24 @@ const Sound = (() => {
     return { rate, ch: s.ch, close: s.close, async get(a, b) { const A = Math.floor(a * q) - W, l = await s.get(A, Math.ceil(b * q) + W + 1); return l.map(x => { const o = new Float32Array(b - a); for (let i = 0; i < o.length; i++) { const p = (a + i) * q - A, c = Math.floor(p); let v = 0; for (let j = c - W + 1; j <= c + W; j++) { const d = Math.abs(p - j) * K, k = d | 0; if (k < W * K) v += x[j] * (tab[k] + (tab[k + 1] - tab[k]) * (d - k)); } o[i] = v; } return o; }); } };
   }
 
-  // ---------- voice clean-up. None is here yet, so the setting stays hidden. One is added as cleaners.light (RNNoise) or cleaners.strong
-  // (DeepFilterNet): {mb, load(step) → {frame, delay, process(Float32Array of whole frames) → the same length, free()}}, 48 kHz, one channel.
-  const cleaners = {}, ready = {};
+  // ---------- voice clean-up, loaded only when it's switched on. cleaners.strong (DeepFilterNet) isn't here yet. One is
+  // {load() → {frame, delay, open() → {process(Float32Array of whole frames) → the same length, free()}}}, 48 kHz, one channel.
+  let tries = 0;
+  const rnnoise = { async load() {
+    const m = await (await import("./clean/rnnoise-sync.js" + (tries++ ? "?" + tries : ""))).default().ready, F = 480; // another address after a failed download, which browsers remember
+    return { frame: F, delay: 960, open() {
+      const s = m._rnnoise_create(0), p = m._malloc(F * 4); let on = true; if (!s || !p) throw new Error("clean-up memory");
+      return { process(x) { const o = new Float32Array(x.length); for (let i = 0; i < x.length; i += F) { const h = m.HEAPF32, q = p >> 2; for (let j = 0; j < F; j++) h[q + j] = x[i + j] * 32768; m._rnnoise_process_frame(s, p, p); for (let j = 0; j < F; j++) o[i + j] = m.HEAPF32[q + j] / 32768; } return o; }, free() { if (on) { on = false; m._rnnoise_destroy(s); m._free(p); } } };
+    } };
+  } };
+  const cleaners = { light: rnnoise }, ready = {};
   const pace = () => { const a = new Float32Array(4096).fill(.5), t = performance.now(); let n = 0, s = 0; while (performance.now() - t < 40) { for (let i = 0; i < 4096; i++) s += a[i] * a[(i * 7) & 4095]; n++; } return s ? n * 4096 / (performance.now() - t) / 1e3 : 0; }; // millions of steps a second
   const suggest = () => { const l = Object.keys(cleaners); return l.length < 2 ? l[0] : pace() > 400 ? "strong" : "light"; }; // 400 is a guess until the real ones are timed on phones
-  async function cleaner(kind, step) { const k = cleaners[kind] ? kind : suggest(); if (!cleaners[k]) throw new Error("no clean-up"); try { return await (ready[k] ||= cleaners[k].load(step)); } catch (e) { delete ready[k]; throw e; } }
+  async function cleaner(kind) { const k = cleaners[kind] ? kind : suggest(); if (!cleaners[k]) throw new Error("no clean-up"); try { return await (ready[k] ||= cleaners[k].load()); } catch (e) { delete ready[k]; throw e; } }
   function cleaned(s, m, from = 0) { // both sides are cleaned as one voice
-    let at = from, done = from, out = []; const F = m.frame * 100;
-    return { rate: s.rate, ch: 1, close: s.close, async get(a, b) {
-      while (done < b) { const l = await s.get(at, at + F), x = l[0].slice(); for (let c = 1; c < l.length; c++) for (let i = 0; i < F; i++) x[i] += l[c][i]; if (l.length > 1) for (let i = 0; i < F; i++) x[i] /= l.length; const y = await m.process(x); out.push([at - m.delay, y]); at += F; done = at - m.delay; }
+    let at = from, done = from, out = []; const F = m.frame * 100, v = m.open();
+    return { rate: s.rate, ch: 1, close() { v.free(); return s.close(); }, async get(a, b) {
+      while (done < b) { const l = await s.get(at, at + F), x = l[0].slice(); for (let c = 1; c < l.length; c++) for (let i = 0; i < F; i++) x[i] += l[c][i]; if (l.length > 1) for (let i = 0; i < F; i++) x[i] /= l.length; const y = v.process(x); out.push([at - m.delay, y]); at += F; done = at - m.delay; }
       const o = new Float32Array(b - a); for (const [p, y] of out) { const u = Math.max(a, p), v = Math.min(b, p + F); if (v > u) o.set(y.subarray(u - p, v - p), u - a); } out = out.filter(([p]) => p + F > b); return [o];
     } };
   }
@@ -131,7 +139,7 @@ const Sound = (() => {
   const once = (f, key, make) => { const m = heard.get(f) || new Map(); heard.set(f, m); if (!m.has(key)) m.set(key, make().catch(e => { m.delete(key); throw e; })); return m.get(key); };
   const song = (f, key, make) => { if (!heard.get(f)?.has(key)) heard.delete(f); return once(f, key, make); }; // only the last one: a song takes a lot of memory
   async function setup(f, k, o, from, step) {
-    const T = k.soun, m = o.clean && T ? await cleaner(o.clean, step) : null; let s = T ? await reader(f, T, from) : silence; const rate = !m && s.rate === 44100 ? 44100 : 48000, lead = Math.round(from * rate); s = resampled(s, rate); if (m) { s = cleaned(s, m, lead); m.reset?.(); }
+    const T = k.soun, m = o.clean && T ? await cleaner(o.clean) : null; let s = T ? await reader(f, T, from) : silence; const rate = !m && s.rate === 44100 ? 44100 : 48000, lead = Math.round(from * rate); s = resampled(s, rate); if (m) s = cleaned(s, m, lead);
     let M, say; if (o.music) { M = await song(o.music, `${rate} ${length(k)}`, () => tune(o.music, rate, length(k))); const late = T ? T.delay - (T.skip / T.ts < .25 ? 0 : T.skip / T.ts) : 0; say = await once(f, "talk " + JSON.stringify(o.lines.map(l => l.at)), async () => talk(T ? await Mp4.sound(f) : null, o.lines)); say = { level: say.level, on: say.on.map(x => x.map(v => v + late)) }; }
     return { s, rate, M, say };
   }

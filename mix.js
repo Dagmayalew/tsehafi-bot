@@ -31,7 +31,7 @@ function soundRows(changed) {
     async start(f) {
       if (f.slow() || !await Sound.able()) { about.textContent = t("musNo"); about.hidden = false; return; }
       film = f; row.hidden = false; const l = Object.keys(Sound.cleaners), n = t("cleanKinds").split("|");
-      if (l.length && f.sound) { clean.append(...options([["", n[0]], ["auto", n[1]], ["light", n[2]], ["strong", n[3]]].filter(([k]) => !k || k === "auto" || l.includes(k)), app.clean)); tidy.hidden = false; }
+      if (l.length && f.sound) { clean.append(...options([["", n[0]], ["auto", l.length > 1 ? n[1] : t("cleanOn")], ["light", n[2]], ["strong", n[3]]].filter(([k]) => !k || k === "auto" || l.length > 1 && l.includes(k)), app.clean)); tidy.hidden = false; }
       show();
     },
   };
