@@ -109,7 +109,7 @@ const Movie = (() => {
     V.entry = box("avc1", Z(6), u16(1), Z(16), u16(w, h), u32(0x480000, 0x480000, 0), u16(1), Z(32), u16(24, 0xFFFF), box("avcC", desc), box("colr", "nclx", u16(1, 1, 1), Z(1)));
     const tracks = [V], a = snd || k.soun;
     if (a) {
-      const left = l => cut && !snd ? l.filter((_, i) => !cut.drop.has(i)) : l, A = { ts: a.ts, sizes: left(a.samples).map(s => s.n), durs: left(a.samples).map(s => s.d), delay: a.delay, skip: a.skip, shown: a.shown, blobs: snd?.blobs || [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
+      const left = l => cut && !snd ? l.filter((_, i) => !cut.drop.has(i)) : l, A = { ts: a.ts, sizes: left(a.samples).map(s => s.n), durs: left(a.samples).map(s => s.d), delay: a.delay, skip: a.skip, shown: a.shown ?? (!cut && a.length ? Math.min(a.length, a.secs - a.skip / a.ts) : undefined), blobs: snd?.blobs || [], groups: [] }, c = a.aac, tag = (t, ...l) => { const b = B(...l); return B(new Uint8Array([t, b.length]), b); };
       if (!snd) for (const ch of a.chunks) { let o = ch.at; for (const s of ch.l) { A.blobs.push(f.slice(o, o + s.n)); o += s.n; } } A.blobs = left(A.blobs); // the original bytes
       const avg = Math.round(a.bytes * 8 / a.secs); A.entry = box("mp4a", Z(6), u16(1), Z(8), u16(c.ch === 7 ? 8 : c.ch, 16, 0, 0), u32(a.ts < 65536 ? a.ts * 65536 : 0), box("esds", u32(0), tag(3, u16(1), Z(1), tag(4, new Uint8Array([0x40, 0x15, 0, 0, 0]), u32(avg, avg), tag(5, c.raw)), tag(6, new Uint8Array([2])))));
       tracks.push(A);

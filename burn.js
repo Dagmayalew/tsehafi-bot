@@ -32,12 +32,12 @@ const Burn = (() => {
     let fast = await Movie.plan(file); if (fast) { for (const s of shapes) plans[s] = await Movie.resize(fast, ...Shape.size(s, vw, vh)); shapes = shapes.filter(s => plans[s]); } if (gone) throw new Error("stopped");
     let heard; // the sound, once it's needed
     /** What cutting the silences (quiet) and the chosen words (gone, a Set from ws) would take out, or null when it can't be done here. */
-    async function cuts(quiet, gone) { const T = fast?.k.soun, a = T && await (heard ??= Mp4.sound(file)), c = a && Cuts.fit(T, Cuts.find(a, lines, quiet, Words.spots(lines, gone))); return c ? { ...c, gone: new Set(gone) } : null; }
+    async function cuts(quiet, gone) { const T = fast?.k.soun, a = T && await (heard ??= Mp4.sound(file)), c = a && Cuts.fit(T, Cuts.find(a, lines, quiet, Words.spots(lines, gone))); return c ? { ...c, gone: new Set([...gone].filter(w => c.cuts.some(([x, y]) => w.s + T.delay < y && w.e + T.delay > x))) } : null; /* a word stays in the captions when no cut takes it out */ }
     async function make(step, cut, mix) { // mix: {music, vol, clean} makes the sound anew
       if (!fast) return record(step);
       let lock; try { lock = await navigator.wakeLock?.request("screen"); } catch { }
-      let on = true; job = () => { on = false; };
-      const left = cut?.gone.size ? Words.without(lines, cut.gone) : lines; if (!cut?.cuts.length) cut = null; const wait = fast.k.soun?.delay || 0, to = x => cut ? cut.shift(x + wait) : x + wait; // the lines count from the sound's start
+      let on = !gone; job = () => { on = false; };
+      const left = cut?.gone.size ? Words.without(lines, cut.gone) : lines; if (!cut?.cuts.length) cut = null; const S = fast.k.soun, wait = S ? S.delay - (S.skip / S.ts < .25 ? 0 : S.skip / S.ts) : 0, to = x => cut ? cut.shift(x + wait) : x + wait; // the lines count from the sound's start
       const list = left.map(l => ({ t: l.t, at: l.at.map(to), ws: l.ws?.map(w => ({ t: w.t, s: to(w.s), e: to(w.e) })) }));
       const p = shape() ? { ...plans[shape()] } : fast; if (p !== fast) p.paint = painter(p.w, p.h);
       let snd; if (mix) try { snd = await Sound.make(file, fast.k, { ...mix, lines, cut }, p => step(p * .2), () => on); } catch (e) { lock?.release(); job = null; if (on) { console.error(e); throw new Error("sound"); } throw e; }

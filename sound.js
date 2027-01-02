@@ -66,7 +66,7 @@ const Sound = (() => {
     const it = decoded(f, T, from - T.delay + T.skip / T.ts), off = T.delay - T.skip / T.ts; let held = [], end = null, done = false, rate, ch;
     async function more() { const r = await it.next(); if (r.done) { done = true; return; } let [t, hz, l] = r.value; l = two(l); rate ??= hz; ch ??= l.length; let at = Math.round((t + off) * hz); if (end !== null && Math.abs(at - end) < 64) at = end; end = at + l[0].length; held.push([at, l]); }
     await more(); if (!rate) { rate = 48000; ch = 1; }
-    return { rate, ch, async get(a, b) { while (!done && (end ?? 0) < b) await more(); const o = Array.from({ length: ch }, () => new Float32Array(b - a)); for (const [at, l] of held) { const x = Math.max(a, at), y = Math.min(b, at + l[0].length); if (y > x) for (let i = 0; i < ch; i++) o[i].set((l[i] || l[0]).subarray(x - at, y - at), x - a); } held = held.filter(([at, l]) => at + l[0].length > b - 64); return o; }, close: () => it.return() };
+    return { rate, ch, async get(a, b) { while (!done && (end ?? 0) < b) { await more(); held = held.filter(([at, l]) => at + l[0].length > a - 64); } const o = Array.from({ length: ch }, () => new Float32Array(b - a)); for (const [at, l] of held) { const x = Math.max(a, at), y = Math.min(b, at + l[0].length); if (y > x) for (let i = 0; i < ch; i++) o[i].set((l[i] || l[0]).subarray(x - at, y - at), x - a); } held = held.filter(([at, l]) => at + l[0].length > b - 64); return o; }, close: () => it.return() };
   }
   const silence = { rate: 48000, ch: 1, get: async (a, b) => [new Float32Array(b - a)], close() { } };
   function resampled(s, rate) { // 32-point windowed sinc
@@ -126,12 +126,13 @@ const Sound = (() => {
   const soft = l => { for (const x of l) for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (v > .85) x[i] = Math.sign(x[i]) * (.85 + .14 * Math.tanh((v - .85) / .14)); } return l; };
 
   // ---------- all of it
-  const length = k => Math.max(k.vide ? k.vide.delay + (k.vide.length || k.vide.secs - k.vide.skip / k.vide.ts) : 0, k.soun ? k.soun.delay + k.soun.secs - k.soun.skip / k.soun.ts : 0);
+  const length = k => Math.max(k.vide ? k.vide.delay + (k.vide.length || k.vide.secs - k.vide.skip / k.vide.ts) : 0, k.soun ? k.soun.delay + Math.min(k.soun.length || Infinity, k.soun.secs - k.soun.skip / k.soun.ts) : 0);
   const heard = new WeakMap(); // what was worked out for a file, for the next try
   const once = (f, key, make) => { const m = heard.get(f) || new Map(); heard.set(f, m); if (!m.has(key)) m.set(key, make().catch(e => { m.delete(key); throw e; })); return m.get(key); };
+  const song = (f, key, make) => { if (!heard.get(f)?.has(key)) heard.delete(f); return once(f, key, make); }; // only the last one: a song takes a lot of memory
   async function setup(f, k, o, from, step) {
     const T = k.soun, m = o.clean && T ? await cleaner(o.clean, step) : null; let s = T ? await reader(f, T, from) : silence; const rate = !m && s.rate === 44100 ? 44100 : 48000, lead = Math.round(from * rate); s = resampled(s, rate); if (m) { s = cleaned(s, m, lead); m.reset?.(); }
-    let M, say; if (o.music) { M = await once(o.music, `${rate} ${length(k)}`, () => tune(o.music, rate, length(k))); const late = T ? T.delay - (T.skip / T.ts < .25 ? 0 : T.skip / T.ts) : 0; say = await once(f, "talk " + JSON.stringify(o.lines.map(l => l.at)), async () => talk(T ? await Mp4.sound(f) : null, o.lines)); say = { level: say.level, on: say.on.map(x => x.map(v => v + late)) }; }
+    let M, say; if (o.music) { M = await song(o.music, `${rate} ${length(k)}`, () => tune(o.music, rate, length(k))); const late = T ? T.delay - (T.skip / T.ts < .25 ? 0 : T.skip / T.ts) : 0; say = await once(f, "talk " + JSON.stringify(o.lines.map(l => l.at)), async () => talk(T ? await Mp4.sound(f) : null, o.lines)); say = { level: say.level, on: say.on.map(x => x.map(v => v + late)) }; }
     return { s, rate, M, say };
   }
   /** A new sound track for Movie.make. o: {lines, cut, clean: "" | "auto" | "light" | "strong", music: File | null, vol: 1..3} */
@@ -158,6 +159,6 @@ const Sound = (() => {
     const end = Math.min(length(k), from + secs), warm = Math.max(0, from - 1), { s, rate, M, say } = await setup(f, k, o, warm, step);
     try { const a = Math.round(from * rate), b = Math.round(end * rate), l = await s.get(a, b); return { rate, l: soft(M ? band(M, say, o.vol, Math.round(length(k) * rate))(l, a) : l) }; } finally { await s.close(); }
   }
-  const open = (f, k, clean) => { const r = !clean && k.soun?.ts === 44100 ? 44100 : 48000; return once(f, `${r} ${length(k)}`, () => tune(f, r, length(k))); }; // an early look at the music
+  const open = (f, k, clean) => { const r = !clean && k.soun?.ts === 44100 ? 44100 : 48000; return song(f, `${r} ${length(k)}`, () => tune(f, r, length(k))); }; // an early look at the music
   return { able, open, make, sample, encoders, cleaners, suggest, priming, choose, talk, tune, length };
 })();

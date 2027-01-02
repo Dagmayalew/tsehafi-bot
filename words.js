@@ -29,8 +29,10 @@ const Words = (() => {
   /** Possible fillers of lines that have ws: [{w, s, e, tick, before, after}], tick being a good guess. */
   function fillers(lines) {
     const all = lines.flatMap(l => l.ws), say = l => l.map(w => w.t).join(" ");
+    // not እ. ኤ. አ., እ. አ. አ. and ዓ. ም.; the app turns "እ." into "እ።"
+    const one = w => /^\p{Script=Ethiopic}[.።]$/u.test(w?.t || ""), by = i => bare(all[i]?.t || ""), abbr = (w, i) => by(i + 1) === "ኤ" || by(i - 1) === "ኤ" || by(i + 1) === "ም" || one(w) && (one(all[i + 1]) || one(all[i - 1]));
     return all.flatMap((w, i) => {
-      const b = bare(w.t).replace(/[-–…]/g, ""), tick = SURE.test(b), by = k => bare(all[i + k]?.t || ""); if (!tick && !MAYBE.test(b) && !/^a[,.…]+$/i.test(w.t) || /^[A-Z]{2}/.test(w.t) || by(1) === "ኤ" || by(-1) === "ኤ" || by(1) === "ም") return []; // not ER, nor እ. ኤ. አ. and ዓ. ም.
+      const b = bare(w.t).replace(/[-–…]/g, ""), tick = SURE.test(b), no = abbr(w, i) || /^[A-Z]{2}/.test(w.t); if (!tick && !MAYBE.test(b) && !/^a[,.…]+$/i.test(w.t) || no) return []; // ER is no "er"
       return [{ w, tick, before: say(all.slice(Math.max(0, i - 3), i)), after: say(all.slice(i + 1, i + 4)) }];
     });
   }

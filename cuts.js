@@ -17,6 +17,7 @@ const Cuts = (() => {
       const s = step(f.s), e = Math.max(s + 1, step(f.e)), in2 = Math.min(2, e - s >> 1), lo = Math.min(s, Math.max(s - 15, step(f.from - .06))), hi = Math.max(e, Math.min(e + 15, step(f.to + .06)));
       let i = s + in2, j = e - in2; while (i > lo && lv[i] >= limit) i--; while (j < hi && lv[j] >= limit) j++;
       if (lv[i] >= limit) i = low(Math.max(lo, s - 5), s + in2); if (lv[j] >= limit) j = low(e - in2, hi); // the model ends words early
+      if (j <= i) { i = low(Math.max(lo, s - 5), s); j = low(e, hi); } // a very short word with a quiet middle
       if (j > i) { out.push([i * sec, (j + 1) * sec]); said.fill(0, step(f.from), step(f.to) + 1); said.fill(0, i, j + 1); f.i = i; f.j = j + 1; }
     }
     for (const f of um) if (f.j) lv.fill(0, f.i, f.j);

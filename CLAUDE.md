@@ -14,17 +14,21 @@ Live: https://dagmayalew.github.io/tsehafi-bot/ (GitHub Pages, branch `main`, so
 - `worker.js`, `mic.js`, `engine/`, `models/`: TinyASR in WASM. Keep greedy search (`BEAM = 1`): the default beam drops whole Amharic sentences.
 - `mp4.js`: takes AAC sound out of MP4/MOV as 16 kHz mono. `movie.js`: WebCodecs decode → draw → encode, then writes an MP4 with the **original AAC bytes copied**. `burn.js`: caption drawing, plus a slower MediaRecorder way for phones without WebCodecs.
 - `cuts.js`: finds silences (no timed line and quiet next to the speech) and fits them to whole AAC frames; `Movie.make` leaves those parts out and `burn.js` shifts the captions. Not in the slower MediaRecorder way.
+- `words.js`: word times on timed lines (`w`: hundredths of a second from the line's start; `o`: the text as heard, kept once edited), fillers. `shape.js`: 9:16 crop or blurred edges, for the preview and both ways of making the video.
+- `sound.js`: makes the sound anew (decode, clean, cut, music, AAC through `AudioEncoder`), only when music or clean-up is on. `mix.js`: its rows in the dialog. Plug-in points: `Sound.cleaners.light` / `.strong`, `Sound.encoders`.
 - `docx.js`: Word export. `server/`: optional Go bot, not used by the app.
 - A timed line is an item with `at: [start, end]` in seconds. Anything that cuts the video must shift these too.
 
 ## Known limits
 - Telegram on Android can't save blobs: hand over through `#w=` links or open the site in a browser. iPhone uses `navigator.share({files})`.
 - Files up to 10 minutes are heard twice, 1000 samples apart, because the model can miss sentences depending on the exact start.
+- Music and clean-up need `AudioEncoder` with AAC: iOS 26 or newer on iPhone. Fillers are only found when the model writes them down.
 - HDR video comes out in standard colour. Mixed Amharic and English is often written wrong.
 - Not yet tested on a real iPhone: video making, file picking, Done button.
 
 ## Next features, in this order (one per session, ship each before the next)
-1. **Cut silences.** Built (`app-14`), not yet tested on a real phone. Option in the "Video with captions" dialog, off by default. Use gaps between timed lines plus the sound level; keep about 0.15 s on each side. Cut the sound at AAC frame edges so it is still copied, not re-encoded. Shift captions.
+Built up to `app-15`: 1, 3, 4, 5 and 6, none tested on a real phone yet. 2 has everything but a noise remover, so its setting is hidden.
+1. **Cut silences.** Option in the "Video with captions" dialog, off by default. Use gaps between timed lines plus the sound level; keep about 0.15 s on each side. Cut the sound at AAC frame edges so it is still copied, not re-encoded. Shift captions.
 2. **Voice clean-up.** Off by default, with Before / After listening. RNNoise for older phones, DeepFilterNet for newer ones; choose from a quick speed test and let the user change it. Check first: licence, a working WASM build, download size. Load it only when switched on. Cleaned sound must be encoded again, and `AudioEncoder` (AAC) is missing on many iPhones, so settle that before building.
 3. **Word-by-word highlight captions.** Word times already arrive in `sink.ws` (`{t, s, e}`) but are not saved on the lines; save them and handle edited text.
 4. **Remove fillers** (እ, እንትን). Show the finds and let the user choose; እንትን is often a real word. Same cutting code as 1.
