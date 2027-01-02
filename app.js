@@ -6,14 +6,14 @@ const TEXT = {
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። ድምፅ ያለው የድምፅ ወይም የቪዲዮ ፋይል ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
     home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", author: "የደራሲው ስም", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
-    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።", burn: "ጽሑፍ ያለበት ቪዲዮ", capSize: "የጽሑፍ መጠን", capPlace: "የጽሑፍ ቦታ", low: "ከታች", mid: "መሐል", shape: "የቪዲዮው ቅርጽ", shapes: "እንዳለ|9:16፣ ተቆርጦ|9:16፣ ዳርና ዳሩ ደብዝዞ", dragIt: "የሚታየውን ክፍል ለመምረጥ ምስሉን ወደ ግራ ወይም ወደ ቀኝ ይጎትቱ።", cropAt: "የሚታየው የምስሉ ክፍል", cutSil: "ዝምታዎችን ይቁረጡ", cutWait: "ዝምታዎችን እየፈለግሁ ነው…", cutSecs: "ቪዲዮው በ{0} ሰከንድ ያጥራል።", cutNone: "የሚቆረጥ ዝምታ የለም።", cutNo: "በዚህ ቪዲዮ ላይ ዝምታዎችን መቁረጥ አይቻልም።", cutKept: "ዝምታዎቹ ግን አይቆረጡም።", sizes: "ትንሽ|መካከለኛ|ትልቅ", make: "ቪዲዮውን ይሥሩ", making: "እየተሠራ ነው… {0}%", stay: "ድምፅዎ እንዳለ ይቀመጣል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", staySlow: "ይህ ስልክ ቪዲዮውን እያጫወተ ነው የሚሠራው፤ ድምፁም ምስሉም ጥራታቸው ሊቀንስ ይችላል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", again2: "አልተሳካም። እንደገና ይንኩ፤ አሁን በሌላ መንገድ ይሠራል፣ ጥራቱ ግን ሊቀንስ ይችላል።", saveVid: "ቪዲዮውን ያስቀምጡ", burnNo: "ይህ ስልክ ቪዲዮውን መሥራት አልቻለም። SRT ፋይሉን ይጠቀሙ።", burnHid: "ገጹ ስለተዘጋ ተቋርጧል። እንደገና ይሞክሩ።", burnTg: "የአንድሮይድ ቴሌግራም ቪዲዮ ማስቀመጥ አይችልም። አፑን በብራውዘር ከፍተው ቪዲዮውን እዚያ ይምረጡ።", inBrowser: "በብራውዘር ክፈት",
+    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።", burn: "ጽሑፍ ያለበት ቪዲዮ", capSize: "የጽሑፍ መጠን", capPlace: "የጽሑፍ ቦታ", low: "ከታች", mid: "መሐል", shape: "የቪዲዮው ቅርጽ", shapes: "እንዳለ|9:16፣ ተቆርጦ|9:16፣ ዳርና ዳሩ ደብዝዞ", dragIt: "የሚታየውን ክፍል ለመምረጥ ምስሉን ወደ ግራ ወይም ወደ ቀኝ ይጎትቱ።", cropAt: "የሚታየው የምስሉ ክፍል", cutSil: "ዝምታዎችን ይቁረጡ", cutWait: "ዝምታዎችን እየፈለግሁ ነው…", cutSecs: "ቪዲዮው በ{0} ሰከንድ ያጥራል።", cutNone: "የሚቆረጥ ዝምታ የለም።", cutNo: "ከዚህ ቪዲዮ ላይ መቁረጥ አይቻልም።", cutKept: "በዚህ መንገድ ግን ምንም አይቆረጥም።", capWord: "የሚነገረው ቃል ይድመቅ", cutFil: "መሙያ ቃላትን ያውጡ (እ፣ እንትን)", filPick: "የሚወጡትን ይምረጡ። የተቀመጠው ጽሑፍዎ አይለወጥም።", filNone: "መሙያ ቃላት አልተገኙም።", filOld: "ሌሎች {0} መሙያ ቃላት ትክክለኛ ሰዓታቸው ስለማይታወቅ ሊወጡ አይችሉም። እንዲወጡ ቪዲዮውን እንደገና ወደ ጽሑፍ ይቀይሩ።", sizes: "ትንሽ|መካከለኛ|ትልቅ", make: "ቪዲዮውን ይሥሩ", making: "እየተሠራ ነው… {0}%", stay: "ድምፅዎ እንዳለ ይቀመጣል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", staySlow: "ይህ ስልክ ቪዲዮውን እያጫወተ ነው የሚሠራው፤ ድምፁም ምስሉም ጥራታቸው ሊቀንስ ይችላል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", again2: "አልተሳካም። እንደገና ይንኩ፤ አሁን በሌላ መንገድ ይሠራል፣ ጥራቱ ግን ሊቀንስ ይችላል።", saveVid: "ቪዲዮውን ያስቀምጡ", burnNo: "ይህ ስልክ ቪዲዮውን መሥራት አልቻለም። SRT ፋይሉን ይጠቀሙ።", burnHid: "ገጹ ስለተዘጋ ተቋርጧል። እንደገና ይሞክሩ።", burnTg: "የአንድሮይድ ቴሌግራም ቪዲዮ ማስቀመጥ አይችልም። አፑን በብራውዘር ከፍተው ቪዲዮውን እዚያ ይምረጡ።", inBrowser: "በብራውዘር ክፈት",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose an audio or video file that has sound.", full: "This phone's storage is full. Get your file, then delete a book or note.",
     home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", author: "Author's name", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
-    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…", asTimes: "Show with times", asText: "Show as paragraphs", srt: "Subtitles (SRT)", srtCopied: "Subtitles copied.", burn: "Video with captions", capSize: "Caption size", capPlace: "Caption place", low: "Low", mid: "Middle", shape: "Shape", shapes: "As it is|9:16, cropped|9:16, blurred edges", dragIt: "Drag the picture left or right to choose the part that shows.", cropAt: "Part of the picture that shows", cutSil: "Cut silences", cutWait: "Looking for silences…", cutSecs: "The video will be {0} s shorter.", cutNone: "There are no silences to cut.", cutNo: "Silences can't be cut in this video.", cutKept: "The silences will stay in.", sizes: "Small|Medium|Large", make: "Make the video", making: "Making it… {0}%", stay: "Your original sound is kept. Keep this page open until it ends.", staySlow: "This phone has to play the video to make it, so the sound and picture may lose some quality. Keep this page open until it ends.", again2: "That didn't work. Tap again to make it another way; the quality may be lower.", saveVid: "Save the video", burnNo: "This phone couldn't make the video. Use the SRT file instead.", burnHid: "It stopped because the page was closed. Please try again.", burnTg: "Telegram on Android can't save videos. Open the app in your browser and choose the video there.", inBrowser: "Open in browser",
+    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…", asTimes: "Show with times", asText: "Show as paragraphs", srt: "Subtitles (SRT)", srtCopied: "Subtitles copied.", burn: "Video with captions", capSize: "Caption size", capPlace: "Caption place", low: "Low", mid: "Middle", shape: "Shape", shapes: "As it is|9:16, cropped|9:16, blurred edges", dragIt: "Drag the picture left or right to choose the part that shows.", cropAt: "Part of the picture that shows", cutSil: "Cut silences", cutWait: "Looking for silences…", cutSecs: "The video will be {0} s shorter.", cutNone: "There are no silences to cut.", cutNo: "Nothing can be cut out of this video.", cutKept: "Nothing will be cut out that way.", capWord: "Highlight each word as it's said", cutFil: "Remove fillers (um, uh)", filPick: "Choose the ones to take out. Your saved text doesn't change.", filNone: "No fillers were found.", filOld: "Fillers that can't be taken out because their exact time isn't known: {0}. To take them out, turn the video into text again.", sizes: "Small|Medium|Large", make: "Make the video", making: "Making it… {0}%", stay: "Your original sound is kept. Keep this page open until it ends.", staySlow: "This phone has to play the video to make it, so the sound and picture may lose some quality. Keep this page open until it ends.", again2: "That didn't work. Tap again to make it another way; the quality may be lower.", saveVid: "Save the video", burnNo: "This phone couldn't make the video. Use the SRT file instead.", burnHid: "It stopped because the page was closed. Please try again.", burnTg: "Telegram on Android can't save videos. Open the app in your browser and choose the video there.", inBrowser: "Open in browser",
     about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
 const FONTS = ["Ebrima", "Nyala", "Abyssinica SIL", "Noto Serif Ethiopic"];
@@ -23,7 +23,7 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", capSize: 2, capPlace: "low", shape: "", cutSil: false, open: "", sec: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", capSize: 2, capPlace: "low", shape: "", cutSil: false, capWord: false, open: "", sec: "", ...read("app", {}) };
 if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
 // Three places: the library (no doc), a book or note (doc, no sec), and one chapter or page (sec).
 // A chapter is a heading in doc.items plus everything up to the next heading.
@@ -56,7 +56,7 @@ function plain(node) { return node.innerText.replace(/\u00a0/g, " ").replace(/\n
 document.addEventListener("paste", e => { if (!e.target.closest?.("[contenteditable]")) return; e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); });
 function block(i) {
   const n = el("p", { textContent: i.t }); n.dataset.id = i.id; editable(n, t("pHint")); if (i.at) n.dataset.time = clock(i.at[0]);
-  n.oninput = () => { i.t = plain(n); saveDoc(); if (timing) { timing = null; idle(); } };
+  n.oninput = () => { if (i.w) i.o ??= i.t; i.t = plain(n); if (i.o === i.t) delete i.o; saveDoc(); if (timing) { timing = null; idle(); } };
   n.onblur = () => { if (plain(n)) return; const at = doc ? doc.items.indexOf(i) : -1, had = i.was; if (at < 0) return; doc.items.splice(at, 1); saveDoc(); n.remove(); blank(); if (had) note(t("gone"), { label: t("undo"), run() { i.t = had; doc.items.splice(at, 0, i); saveDoc(); render(); idle(); } }); };
   n.onfocus = () => { Object.defineProperty(i, "was", { value: i.t, configurable: true }); };
   return n;
@@ -190,11 +190,11 @@ function put(ws) {
 function cues(ws, shift) {
   const out = []; let c;
   for (const w of ws) {
-    if (!c || w.s - c.at[1] > .6 || /[።?!]$|[a-z]\.$/i.test(c.t) || c.n === 5 || c.t.length + w.t.length > 30) out.push(c = { t: "", at: [w.s, w.e], n: 0 });
-    c.t += (c.t && " ") + w.t; c.at[1] = Math.max(w.e, w.s); c.n++;
+    if (!c || w.s - c.at[1] > .6 || /[።?!]$|[a-z]\.$/i.test(c.t) || c.n === 5 || c.t.length + w.t.length > 30) out.push(c = { t: "", at: [w.s, w.e], n: 0, w: [] });
+    c.t += (c.t && " ") + w.t; c.at[1] = Math.max(w.e, w.s); c.n++; c.w.push(...[w.s, w.e].map(x => Math.round((x - c.at[0]) * 100)));
   }
   out.forEach((c, i) => { const next = out[i + 1]?.at[0] ?? Infinity; c.at = [c.at[0], Math.max(c.at[0] + .1, Math.min(next, Math.max(c.at[1], c.at[0] + .8)))].map(x => Math.round((x + shift) * 1000) / 1000); });
-  return out.map(({ t, at }) => ({ id: uid(), h: 0, t, at }));
+  return out.map(({ t, at, w }) => ({ id: uid(), h: 0, t, at, w })); // w: see words.js
 }
 const clock = s => { s = Math.floor(s); const p = n => String(n).padStart(2, "0"), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ":" + p(m) : m) + ":" + p(s % 60); };
 const srt = l => l.map((i, n) => { const f = x => { const ms = Math.round(x * 1000), p = (v, k) => String(v).padStart(k, "0"); return `${p(Math.floor(ms / 3600000), 2)}:${p(Math.floor(ms / 60000) % 60, 2)}:${p(Math.floor(ms / 1000) % 60, 2)},${p(ms % 1000, 3)}`; }; return `${n + 1}\n${f(i.at[0])} --> ${f(i.at[1])}\n${i.t.trim()}\n`; }).join("\n");
@@ -315,18 +315,19 @@ async function fromFile(f) {
 let clip; // the last video chosen, kept in memory only
 const crops = new WeakMap(); // file → where its crop is, 0 (left) to 1 (right)
 function burn(file, lines) {
+  lines = lines.map(l => ({ t: l.t, at: l.at, ws: Words.of(l) }));
   const big = (label, run, soft) => el("button", { className: "big" + (soft ? " soft" : ""), textContent: label, onclick: run }), say = el("p", { className: "say", textContent: t("stay") }), box = el("div", { className: "film" });
   const fail = e => { console.error(e); say.textContent = t(e.message === "hidden" ? "burnHid" : "burnNo"); say.style.color = "var(--red)"; go.hidden = true; sets.forEach(x => { x.hidden = true; }); };
   let film, cut, closed = false; const go = big(t("make"), async () => {
-    go.disabled = true; still(); sets.forEach(x => { x.hidden = true; }); const use = app.cutSil ? cut : null;
+    go.disabled = true; still(); sets.forEach(x => { x.hidden = true; }); const use = cut;
     try {
       const b = await film.make(p => { go.textContent = t("making", Math.min(99, Math.round(p * 100))); }, use), ext = b.type.includes("mp4") ? ".mp4" : ".webm", made = new File([b], fileName(sec?.t || doc?.title || "video", ext), { type: b.type });
       let can = false; try { can = !!navigator.canShare?.({ files: [made] }); } catch { }
       say.hidden = true; go.replaceWith(big(t("saveVid"), () => { if (can && (TG() || /iPhone|iPad/.test(navigator.userAgent))) navigator.share({ files: [made] }).catch(e => { if (e.name !== "AbortError") fail(e); }); else download(made, made.name); }));
-    } catch (e) { if (closed) return; if (e.message === "again") { go.disabled = false; go.textContent = t("make"); say.textContent = t("again2") + (use?.cuts.length ? " " + t("cutKept") : ""); return; } fail(e); }
+    } catch (e) { if (closed) return; if (e.message === "again") { go.disabled = false; go.textContent = t("make"); say.textContent = t("again2") + (use?.cuts.length || use?.gone.size ? " " + t("cutKept") : ""); return; } fail(e); }
   }); go.disabled = true;
   const pick = (k, list) => { const s = el("select", { onchange() { app[k] = k === "capSize" ? +s.value : s.value; saveApp(); look[k === "capSize" ? "size" : "place"] = app[k]; film?.peek(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
-  const look = { size: app.capSize, place: app.capPlace, shape: app.shape, x: crops.get(file) ?? .5 }, sets = [pick("capSize", t("sizes").split("|").map((l, i) => [i + 1, l])), pick("capPlace", [["low", t("low")], ["mid", t("mid")]])];
+  const look = { size: app.capSize, place: app.capPlace, shape: app.shape, x: crops.get(file) ?? .5, word: app.capWord }, sets = [pick("capSize", t("sizes").split("|").map((l, i) => [i + 1, l])), pick("capPlace", [["low", t("low")], ["mid", t("mid")]])];
   // upright 9:16, only for a wider picture; the crop is moved on the preview itself
   const hint = el("p", { className: "say", hidden: true, textContent: t("dragIt"), style: "margin: 0 0 12px; text-align: center" }), form = el("label", { className: "set", hidden: true }, t("shape")); sets.unshift(hint, form);
   const move = x => { crops.set(file, look.x = Math.min(1, Math.max(0, x))); film.canvas.setAttribute("aria-valuenow", Math.round(look.x * 100)); film.peek(); };
@@ -338,20 +339,27 @@ function burn(file, lines) {
     c.onpointermove = e => { if (e.isPrimary && c.hasPointerCapture(e.pointerId)) move(was - (e.clientX - from) / c.clientWidth / film.spare); };
     c.onkeydown = e => { const x = { ArrowLeft: look.x - .05, ArrowDown: look.x - .05, ArrowRight: look.x + .05, ArrowUp: look.x + .05, Home: 0, End: 1 }[e.key]; if (x !== undefined) { e.preventDefault(); move(x); } };
   }
-  // looked for only when it's switched on; "cut" stays for the next switch
-  const gone = el("p", { className: "say", hidden: true }), tick = el("input", { type: "checkbox", checked: app.cutSil, onchange() { app.cutSil = tick.checked; saveApp(); quiet(); } }), row = el("label", { className: "set", hidden: true }, t("cutSil"), tick); sets.push(row, gone);
-  async function quiet() {
-    gone.hidden = !app.cutSil; if (!app.cutSil || cut) return;
-    go.disabled = tick.disabled = true; gone.textContent = t("cutWait");
-    try { cut = await film.silences(); } catch (e) { console.warn(e); }
-    if (closed) return; go.disabled = false; tick.disabled = !cut; if (!cut) tick.checked = false;
-    gone.textContent = !cut ? t("cutNo") : cut.secs < .05 ? t("cutNone") : t("cutSecs", cut.secs < 10 ? cut.secs.toFixed(1) : Math.round(cut.secs));
+  const flip = (k, on, run) => { const x = el("input", { type: "checkbox", checked: on, onchange: () => run(x.checked) }); return [el("label", { className: "set", hidden: k !== "capWord" }, t(k), x), x]; };
+  sets.push(flip("capWord", app.capWord, v => { look.word = app.capWord = v; saveApp(); film?.peek(); })[0]);
+  // looked for only when it's switched on. Fillers start off every time: which ones go is chosen anew for each video
+  const gone = el("p", { className: "say", hidden: true }), finds = el("div", { className: "finds", hidden: true }), out = new Set(); let turn = 0;
+  const [row, tick] = flip("cutSil", app.cutSil, v => { app.cutSil = v; saveApp(); trim(); }), [row2, tick2] = flip("cutFil", false, v => { if (v && !finds.childNodes.length) fillers(); finds.hidden = !v; trim(); }); sets.push(row, row2, finds, gone);
+  function fillers() {
+    const all = Words.fillers(lines), l = all.filter(f => f.w.sure), lost = all.length - l.length, p = s => el("p", { className: "say", textContent: s });
+    finds.append(...(l.length || !lost ? [p(t(l.length ? "filPick" : "filNone"))] : []), ...l.map(f => { const x = el("input", { type: "checkbox", checked: f.tick, onchange() { if (x.checked) out.add(f.w); else out.delete(f.w); trim(); } }); if (f.tick) out.add(f.w); return el("label", { className: "set" }, el("span", {}, el("small", { textContent: clock(f.w.s) }), f.before + " ", el("b", { textContent: f.w.t }), " " + f.after), x); }), ...(lost ? [p(t("filOld", lost))] : []));
+  }
+  async function trim() {
+    const me = ++turn, um = tick2.checked ? out : new Set(); gone.hidden = !tick.checked && !um.size; if (gone.hidden) { cut = null; go.disabled = false; return; }
+    go.disabled = true; gone.textContent = t("cutWait"); let c = null;
+    try { c = await film.cuts(tick.checked, um); } catch (e) { console.warn(e); }
+    if (closed || me !== turn) return; go.disabled = false; cut = c; if (!c) { tick.checked = tick2.checked = false; tick.disabled = tick2.disabled = finds.hidden = true; }
+    gone.textContent = !c ? t("cutNo") : c.secs < .05 ? t("cutNone") : t("cutSecs", c.secs < 10 ? c.secs.toFixed(1) : Math.round(c.secs));
   }
   sheet(t("burn"), [box, ...sets, go, say]); $("#dlg").addEventListener("close", () => { closed = true; film?.close(); }, { once: true });
   if (!Burn.type() && typeof VideoEncoder === "undefined") return fail(new Error("old"));
   Burn.open(file, lines, look).then(async f => { if (closed) return f.close(); film = f; box.append(f.canvas);
     if (f.shapes.length) { const names = t("shapes").split("|"), s = el("select", { onchange() { look.shape = app.shape = s.value; saveApp(); shaped(); film.peek(); } }, ...["", ...f.shapes].map(k => el("option", { value: k, textContent: names[["", ...Shape.KINDS].indexOf(k)], selected: k === app.shape }))); form.append(s); form.hidden = false; shaped(); }
-    if (f.slow()) say.textContent = t("staySlow"); go.disabled = false; if (!f.slow() && f.sound) { row.hidden = false; quiet(); } await f.peek(); }).catch(fail);
+    if (f.slow()) say.textContent = t("staySlow"); go.disabled = false; if (!f.slow() && f.sound) { row.hidden = row2.hidden = false; trim(); } await f.peek(); }).catch(fail);
 }
 
 // ---------- files out
@@ -399,7 +407,7 @@ $("#out").onclick = async () => {
         else if (how) { try { await navigator.clipboard.writeText(text); b.textContent = t("srtCopied"); } catch { b.textContent = t("oops"); } }
         else download(sub, nm);
       }, true); body.push(b);
-      const id = doc.items.findLast(i => i.h && doc.items.indexOf(i) < doc.items.indexOf(timed[0][0])).id, lines = timed[0].map(({ t, at }) => ({ t, at }));
+      const id = doc.items.findLast(i => i.h && doc.items.indexOf(i) < doc.items.indexOf(timed[0][0])).id, lines = timed[0].map(({ t, at, w, o }) => ({ t, at, w, o }));
       if (how === "link") body.push(big(t("burn"), () => sheet(t("burn"), [el("p", { className: "say", textContent: t("burnTg") }), big(t("inBrowser"), () => TG().openLink(url("./").split(/[?#]/)[0]))]), true));
       else if (clip?.id === id) body.push(big(t("burn"), () => burn(clip.file, lines), true));
       else body.push(el("label", { className: "big soft pick" }, t("burn"), el("input", { type: "file", ariaLabel: t("burn"), onchange(e) { const f = e.target.files[0]; if (f) { clip = { file: f, id }; burn(f, lines); } } })));
