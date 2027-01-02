@@ -41,23 +41,31 @@ const Movie = (() => {
   async function* data(f, T) { // every sample's bytes, a little of the file at a time
     for (let i = 0; i < T.chunks.length; i += 8) { const set = T.chunks.slice(i, i + 8), got = await Promise.all(set.map(c => f.slice(c.at, c.at + c.n).arrayBuffer())); for (let j = 0; j < set.length; j++) { let p = 0; for (const s of set[j].l) { yield [s, new Uint8Array(got[j], p, s.n)]; p += s.n; } } }
   }
+  async function encoder(width, height, bitrate, fps) {
+    for (const codec of ["avc1.640034", "avc1.640033", "avc1.64002a", "avc1.640028", "avc1.4d0034", "avc1.42e034", "avc1.42e02a", "avc1.42e01f"]) {
+      const enc = { codec, width, height, bitrate: Math.round(bitrate), framerate: Math.round(fps), latencyMode: "quality", avc: { format: "avc" } };
+      try { if ((await VideoEncoder.isConfigSupported(enc)).supported) return enc; } catch { }
+    }
+  }
+  const bits = (v, w, h, fps, part = 1) => Math.min(6e7, Math.max(v.bytes * 8 / v.secs * (v.box === "hvcC" ? 1.8 : 1.3) * part, w * h * fps * .12));
   /** What to use for this file, or null when this phone or file can't do it. */
   async function plan(f) {
     try {
       if (typeof VideoEncoder === "undefined" || typeof VideoDecoder === "undefined") return null;
       const k = await read(f), v = k?.vide; if (!v || k.odd && !k.soun) return null;
       const dec = { codec: v.codec, codedWidth: v.w, codedHeight: v.h, description: v.desc }; if (!(await VideoDecoder.isConfigSupported(dec)).supported) return null;
-      const side = v.turn % 180, fps = Math.min(120, v.samples.length / v.secs), rate = v.bytes * 8 / v.secs;
+      const side = v.turn % 180, fps = Math.min(120, v.samples.length / v.secs);
       for (const most of [3840, 1920]) {
         const z = Math.min(1, most / Math.max(v.w, v.h)), w = Math.round((side ? v.h : v.w) * z / 2) * 2, h = Math.round((side ? v.w : v.h) * z / 2) * 2;
-        const bitrate = Math.round(Math.min(6e7, Math.max(rate * (v.box === "hvcC" ? 1.8 : 1.3), w * h * fps * .12)));
-        for (const codec of ["avc1.640034", "avc1.640033", "avc1.64002a", "avc1.640028", "avc1.4d0034", "avc1.42e034", "avc1.42e02a", "avc1.42e01f"]) {
-          const enc = { codec, width: w, height: h, bitrate, framerate: Math.round(fps), latencyMode: "quality", avc: { format: "avc" } };
-          try { if ((await VideoEncoder.isConfigSupported(enc)).supported) return { k, v, dec, enc, w, h, fps }; } catch { }
-        }
+        const enc = await encoder(w, h, bits(v, w, h, fps), fps); if (enc) return { k, v, dec, enc, w, h, fps };
         if (z === 1 && Math.max(v.w, v.h) <= 1920) break;
       }
     } catch (e) { console.warn(e); }
+    return null;
+  }
+  /** The same plan with another size for the picture, or null. Fewer pixels than the source need fewer bits. */
+  async function resize(p, W, H) {
+    for (const z of W > 720 ? [1, 720 / W] : [1]) { const w = Math.round(W * z / 2) * 2, h = Math.round(H * z / 2) * 2, enc = await encoder(w, h, bits(p.v, w, h, p.fps, Math.min(1, w * h / (p.v.w * p.v.h))), p.fps); if (enc) return { ...p, enc, w, h }; }
     return null;
   }
   const B = (...l) => { const p = l.flat(9).map(x => typeof x === "string" ? new TextEncoder().encode(x) : x), u = new Uint8Array(p.reduce((n, x) => n + x.length, 0)); let o = 0; for (const x of p) { u.set(x, o); o += x.length; } return u; };
@@ -73,7 +81,7 @@ const Movie = (() => {
           box("stbl", box("stsd", u32(0, 1), T.entry), box("stts", u32(0, st.length), st.map(r => u32(...r))), cs ? box("ctts", u32(0x1000000, cs.length), cs.map(([n, v]) => u32(n, v >>> 0))) : [], T.keys ? box("stss", u32(0, T.keys.length), T.keys.map(k => u32(k))) : [],
             box("stsc", u32(0, T.groups.length), T.groups.map((n, i) => u32(i + 1, n, 1))), box("stsz", u32(0, 0, T.sizes.length), T.sizes.map(n => u32(n))), box("co64", u32(0, offs.length), offs.map(o => u32(Math.floor(o / 2 ** 32), o >>> 0)))))));
   }
-  /** draw(ctx, seconds) adds to the frame. cut, from Cuts.fit, leaves parts out; the seconds are then those of the new video. Returns an MP4 Blob. */
+  /** draw(ctx, seconds) adds to the frame. p.paint(ctx, pic), if there, places the picture with pic(ctx, x, y, w, h). cut, from Cuts.fit, leaves parts out; the seconds are then those of the new video. Returns an MP4 Blob. */
   async function make(f, p, draw, step, live, cut) {
     const { v, k, w, h } = p, canvas = new OffscreenCanvas(w, h), g = canvas.getContext("2d", { alpha: false }); g.imageSmoothingQuality = "high";
     const got = []; let desc, bad, done = 0, last = -1e9; const from = v.skip / v.ts, stopAt = v.length ? v.length + .001 : Infinity, wait = cut ? 0 : v.delay;
@@ -85,7 +93,7 @@ const Movie = (() => {
       try {
         const s = fr.timestamp / 1e6 - from; if (bad || s < -.0005 || s > stopAt) return;
         const to = place(fr.timestamp, s); done++; if (to === null) return;
-        g.save(); g.translate(w / 2, h / 2); g.rotate(v.turn * Math.PI / 180); const [x, y] = v.turn % 180 ? [h, w] : [w, h]; g.drawImage(fr, -x / 2, -y / 2, x, y); g.restore(); draw(g, to + wait);
+        const pic = (g, x, y, w, h) => { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(v.turn * Math.PI / 180); const [a, b] = v.turn % 180 ? [h, w] : [w, h]; g.drawImage(fr, -a / 2, -b / 2, a, b); g.restore(); }; if (p.paint) p.paint(g, pic); else pic(g, 0, 0, w, h); draw(g, to + wait);
         const o = new VideoFrame(canvas, { timestamp: Math.round(Math.max(0, to) * 1e6) }), key = to - last >= 2; if (key) last = to; enc.encode(o, { keyFrame: key }); o.close(); step(done / v.samples.length);
       } catch (e) { bad ||= e; } finally { fr.close(); }
     } });
@@ -112,5 +120,5 @@ const Movie = (() => {
     const size = plan.reduce((x, p) => x + p[1], 0), m = moov(head.length + moov(0).length + 16);
     return new Blob([head, m, u32(1), "mdat", u32(Math.floor((size + 16) / 2 ** 32), (size + 16) >>> 0), ...plan.flatMap(p => p[2])], { type: "video/mp4" });
   }
-  return { plan, make, read, data };
+  return { plan, resize, make, read, data };
 })();
