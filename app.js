@@ -88,9 +88,9 @@ function library() {
 }
 const chapters = () => secs(doc).map(c => { const [a, b] = span(c), l = doc.items.slice(a + 1, b); return row(secName(c), t("words", words(l)), "note", () => go(doc, c), secs(doc).length > 1 && (() => { const cut = doc.items.splice(a, b - a); saveDoc(); render(); undo(() => { doc.items.splice(a, 0, ...cut); saveDoc(); }); })); });
 function render() {
-  document.documentElement.lang = app.ui; document.title = "ጸሐፊ"; document.body.dataset.at = sec ? "page" : doc ? "book" : "home";
+  document.documentElement.lang = app.ui; document.title = "ፊደል"; document.body.dataset.at = sec ? "page" : doc ? "book" : "home";
   const h = $("#title"); h.hidden = !doc; h.textContent = sec ? sec.t : doc?.title || ""; if (doc) editable(h, sec ? t(doc.kind + "S", secs(doc).indexOf(sec) + 1) : t(doc.kind + "T"));
-  $("#shelf").replaceChildren(el("i", { innerHTML: icon(doc ? "back" : "book") }), el("span", { textContent: sec ? doc.title || t("untitled") : t("home") })); $("#shelf").disabled = !doc;
+  $("#shelf").replaceChildren(doc ? el("i", { innerHTML: icon("back") }) : el("img", { src: "icon.png", alt: "" }), el("span", { textContent: sec ? doc.title || t("untitled") : doc ? t("home") : "ፊደል" })); $("#shelf").disabled = !doc;
   $("#text").replaceChildren(...(sec ? doc.items.slice(span()[0] + 1, span()[1]).map(block) : [])); $("#list").replaceChildren(...(sec ? [] : doc ? chapters() : library()));
   $("#empty b").textContent = t(doc ? "e1" : "h1"); $("#empty span").textContent = t(doc ? "e2" : "h2");
   if (doc) $("#chap span").textContent = $("#more").textContent = t(doc.kind + "N"); $("#type span").textContent = t("type");

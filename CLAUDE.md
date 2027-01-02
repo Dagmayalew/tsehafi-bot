@@ -1,7 +1,7 @@
-# Tsehafi (ጸሐፊ): notes for the coding agent
+# Fidel (ፊደል): notes for the coding agent
 
 Telegram Mini App and website that turns Amharic speech, audio and video into text, Word files and captioned videos.
-Live: https://dagmayalew.github.io/tsehafi-bot/ (GitHub Pages, branch `main`, so **every push goes live in a minute or two**). Bot: @tsehafi_et_bot.
+Live: https://dagmayalew.github.io/tsehafi-bot/ (GitHub Pages, branch `main`, so **every push goes live in a minute or two**). Bot: @tsehafi_et_bot. Called Tsehafi (ጸሐፊ) before `app-17`; the address, repo and bot username keep that name. Name and logo (`icon.png`) are the same as the Fidel keyboard for Android (`et.fidel.keyboard`).
 
 ## Rules
 - No server, no build step, no framework. Everything runs on the phone; nobody's voice, text or video leaves it.

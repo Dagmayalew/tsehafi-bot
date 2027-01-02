@@ -1,4 +1,4 @@
-# Tsehafi (ጸሐፊ)
+# Fidel (ፊደል)
 A Telegram bot for writers: voice messages in, an Amharic or English document out. Speech is recognised on your own server by TinyASR.
 
 ## Run

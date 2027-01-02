@@ -1,4 +1,4 @@
-// Tsehafi (ጸሐፊ) is a Telegram bot for writers: voice in, an Amharic or English document out.
+// Fidel (ፊደል) is a Telegram bot for writers: voice in, an Amharic or English document out.
 package main
 
 import (
