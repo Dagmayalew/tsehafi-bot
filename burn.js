@@ -1,0 +1,46 @@
+// Draws the timed lines onto the video and records the result, all on this phone. It plays the video once, so it takes as long as the video.
+"use strict";
+const Burn = (() => {
+  const TYPES = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"];
+  const type = () => typeof MediaRecorder === "undefined" || !HTMLCanvasElement.prototype.captureStream ? "" : TYPES.find(x => MediaRecorder.isTypeSupported(x)) || "";
+  const wait = (v, e) => new Promise((ok, no) => { v.addEventListener(e, ok, { once: true }); v.addEventListener("error", () => no(new Error("video")), { once: true }); });
+  /** lines: [{t, at: [start, end]}]; look: {size: 1..3, place: "low" | "mid"} */
+  async function open(file, lines, look) {
+    const v = document.createElement("video"), src = URL.createObjectURL(file), canvas = document.createElement("canvas"), g = canvas.getContext("2d");
+    v.playsInline = true; v.preload = "auto"; v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"; document.body.append(v);
+    let gone = false, job; const close = () => { if (gone) return; gone = true; job?.(); v.pause(); v.remove(); URL.revokeObjectURL(src); };
+    try { const ready = wait(v, "loadedmetadata"); v.src = src; v.load(); await ready; if (!v.videoWidth) throw new Error("video"); await document.fonts.load("700 40px Geez", "ሀ"); } catch (e) { close(); throw e; }
+    const k = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight), 1080 / Math.min(v.videoWidth, v.videoHeight)), even = n => Math.round(n * k / 2) * 2;
+    const W = canvas.width = even(v.videoWidth), H = canvas.height = even(v.videoHeight);
+    const cue = s => lines.find((l, i) => { const n = lines[i + 1]?.at[0] ?? 1e9; return s >= l.at[0] && s < (n - l.at[1] < .5 ? n : l.at[1]); }); // short gaps don't flicker
+    function draw(s) {
+      g.drawImage(v, 0, 0, W, H); const l = cue(s); if (!l) return;
+      const px = Math.round(Math.min(W, H * .75) * [.055, .07, .09][look.size - 1]); g.font = `700 ${px}px Geez, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+      const rows = [""]; for (const w of l.t.split(/\s+/)) { const x = rows.at(-1) ? rows.at(-1) + " " + w : w; if (g.measureText(x).width > W * .84 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = x; }
+      const mid = H * (look.place === "mid" ? .5 : .74); g.lineWidth = px * .24; g.strokeStyle = "#000"; g.fillStyle = "#fff"; // above TikTok's own caption and buttons
+      rows.forEach((r, i) => { const y = mid + (i - (rows.length - 1) / 2) * px * 1.35; g.strokeText(r, W / 2, y); g.fillText(r, W / 2, y); });
+    }
+    const first = lines[0] ? (lines[0].at[0] + lines[0].at[1]) / 2 : 0;
+    const peek = async () => { if (job) return; if (Math.abs(v.currentTime - first) > .01) { const s = wait(v, "seeked"); v.currentTime = Math.min(first, v.duration - .05); await s; } draw(first); };
+    async function make(step) { // call it straight from a tap: playing with sound needs one
+      const sound = new AudioContext(), to = sound.createMediaStreamDestination(); sound.createMediaElementSource(v).connect(to); const on = sound.resume();
+      v.currentTime = 0; const stream = canvas.captureStream(30); let lock, rec, raf;
+      try {
+        await v.play(); v.pause(); await on; if (v.currentTime > .01) { const s = wait(v, "seeked"); v.currentTime = 0; await s; } draw(0);
+        to.stream.getAudioTracks().forEach(x => stream.addTrack(x));
+        const parts = [], mime = type(); rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: W * H > 1e6 ? 1e7 : 5e6, audioBitsPerSecond: 128000 });
+        try { lock = await navigator.wakeLock?.request("screen"); } catch { }
+        return await new Promise((ok, no) => {
+          const hide = () => { if (document.hidden) end(new Error("hidden")); };
+          const end = e => { if (!job) return; job = null; cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", hide); v.pause(); rec.onstop = () => e ? no(e) : ok(new Blob(parts, { type: mime.split(";")[0] })); if (rec.state !== "inactive") rec.stop(); else rec.onstop(); };
+          job = () => end(new Error("stopped")); document.addEventListener("visibilitychange", hide);
+          rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); }; rec.onerror = e => end(e.error || new Error("record")); v.onended = () => { draw(v.duration); setTimeout(end, 120); }; v.onerror = () => end(new Error("video"));
+          const tick = () => { draw(v.currentTime); step(v.currentTime / v.duration); raf = requestAnimationFrame(tick); };
+          rec.start(1000); v.play().then(tick, end);
+        });
+      } finally { lock?.release(); stream.getTracks().forEach(x => x.stop()); sound.close(); close(); }
+    }
+    return { canvas, peek, make, close };
+  }
+  return { open, type };
+})();

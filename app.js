@@ -6,14 +6,14 @@ const TEXT = {
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። ድምፅ ያለው የድምፅ ወይም የቪዲዮ ፋይል ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
     home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", author: "የደራሲው ስም", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
-    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።",
+    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።", burn: "ጽሑፍ ያለበት ቪዲዮ", capSize: "የጽሑፍ መጠን", capPlace: "የጽሑፍ ቦታ", low: "ከታች", mid: "መሐል", sizes: "ትንሽ|መካከለኛ|ትልቅ", make: "ቪዲዮውን ይሥሩ", making: "እየተሠራ ነው… {0}%", stay: "ቪዲዮው የሚፈጀውን ያህል ጊዜ ይወስዳል። እስኪያልቅ ድረስ ይህን ገጽ አይዝጉ።", saveVid: "ቪዲዮውን ያስቀምጡ", burnNo: "ይህ ስልክ ቪዲዮውን መሥራት አልቻለም። SRT ፋይሉን ይጠቀሙ።", burnHid: "ገጹ ስለተዘጋ ተቋርጧል። እንደገና ይሞክሩ።", burnTg: "የአንድሮይድ ቴሌግራም ቪዲዮ ማስቀመጥ አይችልም። አፑን በብራውዘር ከፍተው ቪዲዮውን እዚያ ይምረጡ።", inBrowser: "በብራውዘር ክፈት",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose an audio or video file that has sound.", full: "This phone's storage is full. Get your file, then delete a book or note.",
     home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", author: "Author's name", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
-    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…", asTimes: "Show with times", asText: "Show as paragraphs", srt: "Subtitles (SRT)", srtCopied: "Subtitles copied.",
+    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…", asTimes: "Show with times", asText: "Show as paragraphs", srt: "Subtitles (SRT)", srtCopied: "Subtitles copied.", burn: "Video with captions", capSize: "Caption size", capPlace: "Caption place", low: "Low", mid: "Middle", sizes: "Small|Medium|Large", make: "Make the video", making: "Making it… {0}%", stay: "This takes as long as the video. Keep this page open until it ends.", saveVid: "Save the video", burnNo: "This phone couldn't make the video. Use the SRT file instead.", burnHid: "It stopped because the page was closed. Please try again.", burnTg: "Telegram on Android can't save videos. Open the app in your browser and choose the video there.", inBrowser: "Open in browser",
     about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
 const FONTS = ["Ebrima", "Nyala", "Abyssinica SIL", "Noto Serif Ethiopic"];
@@ -23,7 +23,7 @@ const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
 
 // ---------- saved state: one localStorage entry per document
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", open: "", sec: "", ...read("app", {}) };
+const app = { ui: "en", speech: "am", font: FONTS[0], size: 12, space: 150, split: true, author: "", capSize: 2, capPlace: "low", open: "", sec: "", ...read("app", {}) };
 if (!app.picked) app.ui = "en"; // English until the writer picks a language: early versions saved Amharic without asking
 // Three places: the library (no doc), a book or note (doc, no sec), and one chapter or page (sec).
 // A chapter is a heading in doc.items plus everything up to the next heading.
@@ -306,8 +306,29 @@ async function fromFile(f) {
       const one = sink = newSink(0, true); await hear(a); const two = sink = newSink(0, true); await hear(later);
       k = sink = size(two) > size(one) * 1.2 ? two : one; if (k === two) shift = 1000 / 16000;
     }
+    if (video) clip = { file: f, id: sec.id };
     finished(); if (k.items.length) { timing = { ids: k.items.map(i => i.id), paras: k.items.map(i => ({ ...i })), cues: cues(k.ws, shift) }; place(video); }
   } catch (x) { console.error(x); state = "idle"; idle(); note(t("badFile"), { bad: true }); }
+}
+
+// ---------- the video again, with its words on it
+let clip; // the last video chosen, kept in memory only
+function burn(file, lines) {
+  const big = (label, run, soft) => el("button", { className: "big" + (soft ? " soft" : ""), textContent: label, onclick: run }), say = el("p", { className: "say", textContent: t("stay") }), box = el("div", { className: "film" });
+  const fail = e => { console.error(e); say.textContent = t(e.message === "hidden" ? "burnHid" : "burnNo"); say.style.color = "var(--red)"; go.hidden = true; sets.forEach(x => { x.hidden = true; }); };
+  let film, closed = false; const go = big(t("make"), async () => {
+    go.disabled = true; sets.forEach(x => { x.hidden = true; });
+    try {
+      const b = await film.make(p => { go.textContent = t("making", Math.min(99, Math.round(p * 100))); }), ext = b.type.includes("mp4") ? ".mp4" : ".webm", made = new File([b], fileName(sec?.t || doc?.title || "video", ext), { type: b.type });
+      let can = false; try { can = !!navigator.canShare?.({ files: [made] }); } catch { }
+      say.hidden = true; go.replaceWith(big(t("saveVid"), () => { if (can && (TG() || /iPhone|iPad/.test(navigator.userAgent))) navigator.share({ files: [made] }).catch(e => { if (e.name !== "AbortError") fail(e); }); else download(made, made.name); }));
+    } catch (e) { if (!closed) fail(e); }
+  }); go.disabled = true;
+  const pick = (k, list) => { const s = el("select", { onchange() { app[k] = k === "capSize" ? +s.value : s.value; saveApp(); look[k === "capSize" ? "size" : "place"] = app[k]; film?.peek(); } }, ...list.map(([v, l]) => el("option", { value: v, textContent: l, selected: v === app[k] }))); return el("label", { className: "set" }, t(k), s); };
+  const look = { size: app.capSize, place: app.capPlace }, sets = [pick("capSize", t("sizes").split("|").map((l, i) => [i + 1, l])), pick("capPlace", [["low", t("low")], ["mid", t("mid")]])];
+  sheet(t("burn"), [box, ...sets, go, say]); $("#dlg").addEventListener("close", () => { closed = true; film?.close(); }, { once: true });
+  if (!Burn.type()) return fail(new Error("old"));
+  Burn.open(file, lines, look).then(async f => { if (closed) return f.close(); film = f; box.append(f.canvas); go.disabled = false; await f.peek(); }).catch(fail);
 }
 
 // ---------- files out
@@ -355,6 +376,10 @@ $("#out").onclick = async () => {
         else if (how) { try { await navigator.clipboard.writeText(text); b.textContent = t("srtCopied"); } catch { b.textContent = t("oops"); } }
         else download(sub, nm);
       }, true); body.push(b);
+      const id = doc.items.findLast(i => i.h && doc.items.indexOf(i) < doc.items.indexOf(timed[0][0])).id, lines = timed[0].map(({ t, at }) => ({ t, at }));
+      if (how === "link") body.push(big(t("burn"), () => sheet(t("burn"), [el("p", { className: "say", textContent: t("burnTg") }), big(t("inBrowser"), () => TG().openLink(url("./").split(/[?#]/)[0]))]), true));
+      else if (clip?.id === id) body.push(big(t("burn"), () => burn(clip.file, lines), true));
+      else body.push(el("label", { className: "big soft pick" }, t("burn"), el("input", { type: "file", ariaLabel: t("burn"), onchange(e) { const f = e.target.files[0]; if (f) { clip = { file: f, id }; burn(f, lines); } } })));
     }
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
     if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
