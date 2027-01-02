@@ -6,14 +6,14 @@ const TEXT = {
     speak: "በ{0} ይናገሩ", swap: "በ{0} ልናገር", am: "አማርኛ", en: "እንግሊዝኛ", hear: "እየሰማሁ ነው… ሲጨርሱ ይንኩ", finish: "እየጻፍኩ ነው…", again: "በ{0} እንደገና ልስማው?", none: "ንግግር አልሰማሁም። ወደ ማይኩ ቀረብ ብለው ይናገሩ።",
     micNo: "ማይኩን ለመጠቀም ፈቃድ የለም። በስልክዎ ቅንብሮች ውስጥ ይፍቀዱ።", micBad: "ማይኩ ሊከፈት አልቻለም።", quiet: "ከማይኩ ድምፅ እየመጣ አይደለም።", netNo: "ማውረድ አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።", oops: "አልተሳካም። እንደገና ይሞክሩ።", badFile: "ይህን ፋይል መክፈት አልተቻለም። ድምፅ ያለው የድምፅ ወይም የቪዲዮ ፋይል ይምረጡ።", full: "የስልክዎ ማከማቻ ሞልቷል። ፋይሉን ካወጡ በኋላ አንድ መጽሐፍ ወይም ማስታወሻ ይሰርዙ።",
     home: "ቤተ መጻሕፍት", back: "ይመለሱ", books: "መጻሕፍት", notes: "ማስታወሻዎች", newBook: "አዲስ መጽሐፍ", newNote: "አዲስ ማስታወሻ", done: "ጨርሻለሁ", author: "የደራሲው ስም", remind: "«{0}» ያለው በዚህ ስልክ ላይ ብቻ ነው። እንዳይጠፋ ቅጂውን ያስቀምጡ።", keep: "ቅጂ ያስቀምጡ", later: "ነገ አስታውሰኝ", bookC: "{0} ምዕራፍ", noteC: "{0} ገጽ", del: "ይሰርዙ፦", last: "ካቆሙበት ይቀጥሉ", h1: "መጽሐፍ ወይም ማስታወሻ ይጀምሩ", h2: "በመጽሐፍ ውስጥ ምዕራፎች፣ በማስታወሻ ውስጥ ገጾች ይኖራሉ።", words: "{0} ቃላት", gone: "ተሰርዟል።", undo: "ይመለስ", out: "ፋይል ያውጡ", word: "የWord ፋይል", part: "የWord ፋይል፣ ክፍል {0}", txt: "የጽሑፍ ፋይል", copy: "ሁሉንም ይቅዱ", copied: "ተቀድቷል።", outShare: "«Save to Files» ብለው ያስቀምጡት፣ ወይም በቴሌግራም ለሰው ይላኩት።", outTg: "ፋይሉ በስልክዎ ብራውዘር ይከፈታል፤ እዚያ ያስቀምጡት። ጽሑፍዎ ወደ ምንም ሰርቨር አይላክም።", outEmpty: "ገና ምንም አልተጻፈም። መጀመሪያ ይናገሩ ወይም ይጻፉ።",
-    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…",
+    save: "ፋይሉን ያስቀምጡ", ready: "ፋይልዎ ዝግጁ ነው", opts: "ቅንብሮች", ui: "የመተግበሪያው ቋንቋ", speech: "የምናገርበት ቋንቋ", font: "የፊደል ዓይነት", size: "የፊደል መጠን", space: "የመስመር ክፍተት", split: "ረዘም ያለ ዝምታ አዲስ አንቀጽ ይጀምር", fromFile: "ድምፅ ወይም ቪዲዮ ወደ ጽሑፍ ይቀይሩ", taking: "ድምፁን እያወጣሁ ነው…", asTimes: "ከነሰዓቱ አሳይ", asText: "እንደ አንቀጽ አሳይ", srt: "ሰብታይትል (SRT)", srtCopied: "ሰብታይትሉ ተቀድቷል።",
     about: "ጽሑፎችዎ የሚቀመጡት በዚህ ስልክ ላይ ብቻ ነው። የመተግበሪያው ወይም የብራውዘሩ መረጃ ከተሰረዘ ጽሑፎችዎም ይጠፋሉ፤ ስለዚህ በየጊዜው ፋይል አውጥተው ያስቀምጡ። የድምፅ ሞተር፦ TinyASR (Apache 2.0)።", close: "ይዝጉ", micL: "ለመናገር ይንኩ", stopL: "ለማቆም ይንኩ", old: "ብራውዘርዎ የቆየ ስሪት ነው። Chrome ወይም Safariን አዘምነው እንደገና ይሞክሩ።" },
   en: { untitled: "Untitled", bookT: "Book title", noteT: "Note title", bookS: "Chapter {0}", noteS: "Page {0}", bookN: "New chapter", noteN: "New page", type: "Type", pHint: "Write here…",
     e1: "Speak, and it writes", e2: "Tap the microphone and talk. Your voice never leaves your phone.", get: "Download the speech model", getNote: "{0} MB · only once", loading: "Downloading… {0}%", opening: "Opening the model…",
     speak: "Speak {0}", swap: "Speak {0} instead", am: "Amharic", en: "English", hear: "Listening… tap to stop", finish: "Finishing…", again: "Hear it as {0}", none: "I didn't hear any speech. Try closer to the microphone.",
     micNo: "The microphone isn't allowed. Allow it in your phone's settings.", micBad: "The microphone didn't open.", quiet: "No sound is coming from the microphone.", netNo: "The download failed. Check your internet and try again.", oops: "That didn't work. Please try again.", badFile: "This file couldn't be opened. Choose an audio or video file that has sound.", full: "This phone's storage is full. Get your file, then delete a book or note.",
     home: "Library", back: "Back", books: "Books", notes: "Notes", newBook: "New book", newNote: "New note", done: "Done", author: "Author's name", remind: "“{0}” is only on this phone. Save a copy so you don't lose it.", keep: "Save a copy", later: "Remind me tomorrow", bookC: "Chapters: {0}", noteC: "Pages: {0}", del: "Delete", last: "Continue where you stopped", h1: "Start a book or a note", h2: "A book holds chapters. A note holds pages.", words: "{0} words", gone: "Removed.", undo: "Undo", out: "Get the file", word: "Word file", part: "Word file, part {0}", txt: "Text file", copy: "Copy all text", copied: "Copied.", outShare: "Choose Save to Files, or send it to someone on Telegram.", outTg: "The file opens in your browser; save it there. Your text isn't sent to any server.", outEmpty: "Nothing is written here yet.",
-    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…",
+    save: "Save the file", ready: "Your file is ready", opts: "Options", ui: "App language", speech: "I speak", font: "File font", size: "Font size", space: "Line spacing", split: "Long pause starts a paragraph", fromFile: "Turn audio or video into text", taking: "Taking out the sound…", asTimes: "Show with times", asText: "Show as paragraphs", srt: "Subtitles (SRT)", srtCopied: "Subtitles copied.",
     about: "Your writing is kept only on this phone. Deleting the app's or browser's data deletes it, so save files as you go. Speech engine: TinyASR (Apache 2.0).", close: "Close", micL: "Speak", stopL: "Stop", old: "This browser is too old. Update Chrome or Safari and try again." },
 };
 const FONTS = ["Ebrima", "Nyala", "Abyssinica SIL", "Noto Serif Ethiopic"];
@@ -43,7 +43,7 @@ function fit(d) { // writing from before the library: with chapters it's a book,
 const newDoc = kind => fit({ id: uid(), kind, title: "", items: [], at: Date.now() });
 function go(d, c) {
   if (doc && doc !== d && !doc.title && !doc.items.some(i => i.t)) localStorage.removeItem("doc:" + doc.id); // nothing was written
-  doc = d ? fit(d) : null; sec = c || null; take = null; if (sec) { app.open = doc.id; app.sec = sec.id; saveApp(); }
+  doc = d ? fit(d) : null; sec = c || null; take = null; timing = null; if (sec) { app.open = doc.id; app.sec = sec.id; saveApp(); }
   render(); idle(); scrollTo(0, 0);
 }
 let then; // where to go once the last words are written
@@ -55,8 +55,8 @@ function editable(node, hint) { node.contentEditable = "plaintext-only"; if (nod
 function plain(node) { return node.innerText.replace(/\u00a0/g, " ").replace(/\n+$/, "").trim(); }
 document.addEventListener("paste", e => { if (!e.target.closest?.("[contenteditable]")) return; e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); });
 function block(i) {
-  const n = el("p", { textContent: i.t }); n.dataset.id = i.id; editable(n, t("pHint"));
-  n.oninput = () => { i.t = plain(n); saveDoc(); };
+  const n = el("p", { textContent: i.t }); n.dataset.id = i.id; editable(n, t("pHint")); if (i.at) n.dataset.time = clock(i.at[0]);
+  n.oninput = () => { i.t = plain(n); saveDoc(); if (timing) { timing = null; idle(); } };
   n.onblur = () => { if (plain(n)) return; const at = doc ? doc.items.indexOf(i) : -1, had = i.was; if (at < 0) return; doc.items.splice(at, 1); saveDoc(); n.remove(); blank(); if (had) note(t("gone"), { label: t("undo"), run() { i.t = had; doc.items.splice(at, 0, i); saveDoc(); render(); idle(); } }); };
   n.onfocus = () => { Object.defineProperty(i, "was", { value: i.t, configurable: true }); };
   return n;
@@ -167,14 +167,15 @@ async function load(lang) { // true when that language is ready to hear
 
 // ---------- from words to paragraphs
 let sink, take, behind = 0; // sink: where words go now. take: the last recording, to hear it again in the other language
-function newSink(at, hidden) { return { at, hidden, items: [], end: null }; }
+function newSink(at, hidden) { return { at, hidden, items: [], ws: [], end: null }; }
 // The Amharic model sometimes ends with a Latin full stop, alone or after "።": keep one Amharic mark.
 const ETH = "\\u1200-\\u135A", tidy = s => s.replace(/([።፤፣?!])[.,]+$/, "$1").replace(new RegExp(`([${ETH}])\\.$`), "$1።");
 function put(ws) {
   for (const w0 of ws) {
-    let i = sink.items.at(-1);
-    if (/^[.,]+$/.test(w0.text)) { if (i && new RegExp(`[${ETH}]$`).test(i.t) && w0.text[0] === ".") i.t += "።"; else if (i && /[a-z0-9]$/i.test(i.t)) i.t += w0.text; sink.end = w0.end; show(i); continue; }
+    let i = sink.items.at(-1); const lw = sink.ws.at(-1);
+    if (/^[.,]+$/.test(w0.text)) { if (i && new RegExp(`[${ETH}]$`).test(i.t) && w0.text[0] === ".") i.t += "።"; else if (i && /[a-z0-9]$/i.test(i.t)) i.t += w0.text; if (lw) lw.t = i.t.match(/\S+$/)[0]; sink.end = w0.end; show(i); continue; }
     const w = { ...w0, text: tidy(w0.text) }, gap = sink.end === null ? 0 : w.start - sink.end;
+    if (w.join && lw) { lw.t += w.text; lw.e = w.end; } else sink.ws.push({ t: w.text, s: w.start, e: w.end });
     // a pause starts a paragraph after a finished sentence; in the middle of one, only a long pause does
     if (!i || (app.split && gap >= (/[።.?!]$/.test(i.t) ? 2 : 5)) || i.t.length > 1500 && /[።.?!]$/.test(i.t)) {
       i = { id: uid(), h: 0, t: "" }; sink.items.push(i);
@@ -184,6 +185,24 @@ function put(ws) {
     show(i);
   }
   if (!sink.hidden) saveDoc();
+}
+// Short timed lines, as subtitles need them: a new one after a pause, a finished sentence, five words or 30 letters
+function cues(ws, shift) {
+  const out = []; let c;
+  for (const w of ws) {
+    if (!c || w.s - c.at[1] > .6 || /[።?!]$|[a-z]\.$/i.test(c.t) || c.n === 5 || c.t.length + w.t.length > 30) out.push(c = { t: "", at: [w.s, w.e], n: 0 });
+    c.t += (c.t && " ") + w.t; c.at[1] = Math.max(w.e, w.s); c.n++;
+  }
+  out.forEach((c, i) => { const next = out[i + 1]?.at[0] ?? Infinity; c.at = [c.at[0], Math.max(c.at[0] + .1, Math.min(next, Math.max(c.at[1], c.at[0] + .8)))].map(x => Math.round((x + shift) * 1000) / 1000); });
+  return out.map(({ t, at }) => ({ id: uid(), h: 0, t, at }));
+}
+const clock = s => { s = Math.floor(s); const p = n => String(n).padStart(2, "0"), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ":" + p(m) : m) + ":" + p(s % 60); };
+const srt = l => l.map((i, n) => { const f = x => { const ms = Math.round(x * 1000), p = (v, k) => String(v).padStart(k, "0"); return `${p(Math.floor(ms / 3600000), 2)}:${p(Math.floor(ms / 60000) % 60, 2)}:${p(Math.floor(ms / 1000) % 60, 2)},${p(ms % 1000, 3)}`; }; return `${n + 1}\n${f(i.at[0])} --> ${f(i.at[1])}\n${i.t.trim()}\n`; }).join("\n");
+let timing; // the last file's words, to switch between timed lines and paragraphs until it's edited
+function place(timed) {
+  const k = timing, at = doc.items.findIndex(i => k.ids.includes(i.id)), now = (timed ? k.cues : k.paras).map(i => ({ ...i }));
+  doc.items = doc.items.filter(i => !k.ids.includes(i.id)); doc.items.splice(at < 0 ? span()[1] : at, 0, ...now); k.ids = now.map(i => i.id); saveDoc(); render(); idle();
+  note("", { label: t(timed ? "asText" : "asTimes"), run: () => place(!timed) });
 }
 function show(i) { if (i && !sink.hidden) $(`[data-id="${i.id}"]`).textContent = i.t; }
 function draft(ws) { let d = $("#draft"); const s = ws.map(w => w.text).join(" "); if (!s) return d?.remove(); if (!d) { d = el("p", { id: "draft" }); $("#text").append(d); } d.textContent = s; follow(); }
@@ -278,12 +297,16 @@ async function fromFile(f) {
       a = (await off.startRendering()).getChannelData(0).slice();
     }
     note(t("finish")); take = null; const lang = app.speech, hear = x => new Promise(ok => { onDone = ok; worker.postMessage({ type: "file", lang, a: x }, [x.buffer]); });
-    if (a.length > 16000 * 600) { sink = newSink(span()[1]); onDone = finished; worker.postMessage({ type: "file", lang, a }, [a.buffer]); return; }
-    // The model can miss whole sentences, and which ones depends on the exact starting point. Up to ten minutes, hear it
-    // twice, a moment apart, and keep the second only when it has clearly more.
-    const later = a.slice(1000), size = k => k.items.reduce((n, i) => n + i.t.length, 0);
-    const one = sink = newSink(0, true); await hear(a); const two = sink = newSink(0, true); await hear(later);
-    sink = size(two) > size(one) * 1.2 ? two : one; doc.items.splice(span()[1], 0, ...sink.items); if (sink.items.length) saveDoc(); render(); finished();
+    const video = /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm)$/i.test(f.name); let k, shift = 0;
+    if (a.length > 16000 * 600) { k = sink = newSink(span()[1]); await hear(a); } // long: written as it's heard
+    else {
+      // The model can miss whole sentences, and which ones depends on the exact starting point. Up to ten minutes, hear it
+      // twice, a moment apart, and keep the second only when it has clearly more.
+      const later = a.slice(1000), size = k => k.items.reduce((n, i) => n + i.t.length, 0);
+      const one = sink = newSink(0, true); await hear(a); const two = sink = newSink(0, true); await hear(later);
+      k = sink = size(two) > size(one) * 1.2 ? two : one; if (k === two) shift = 1000 / 16000;
+    }
+    finished(); if (k.items.length) { timing = { ids: k.items.map(i => i.id), paras: k.items.map(i => ({ ...i })), cues: cues(k.ws, shift) }; place(video); }
   } catch (x) { console.error(x); state = "idle"; idle(); note(t("badFile"), { bad: true }); }
 }
 
@@ -293,7 +316,7 @@ const fileName = (s, ext) => (s.normalize().replace(/[^\p{L}\p{M}\p{N} _-]/gu, "
 function download(blob, name) { const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 async function pack(v) { const b = new Uint8Array(await new Response(new Blob([JSON.stringify(v)]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 async function open(s) { const b = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)); return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()); }
-const flat = () => { const many = doc.kind === "book" && secs(doc).length > 1; return doc.items.map(i => ({ h: i.h, t: i.h && many ? secName(i) : i.t })).filter(i => i.t); };
+const flat = () => { const many = doc.kind === "book" && secs(doc).length > 1; return doc.items.map(i => ({ h: i.h, t: i.h && many ? secName(i) : i.at && i.t ? `${clock(i.at[0])}  ${i.t}` : i.t })).filter(i => i.t); };
 const style = () => ({ font: app.font, size: app.size, space: app.space });
 // Telegram's built-in browser can't save files, so there the document travels to the phone's own browser inside the
 // link, after the #: that part of a link is never sent to a server. Long books are split into parts that fit.
@@ -320,6 +343,19 @@ $("#out").onclick = async () => {
     if (how === "share") body.push(big(t("word"), () => navigator.share({ files: [made] }).then(copied).catch(async e => { if (e.name !== "AbortError") { console.error(e); const l = await links(); TG().openLink(l[0]); copied(); } })));
     else if (how) { l = await links(); l.forEach((_, n) => body.push(big(l.length > 1 ? t("part", n + 1) : t("word"), () => { TG().openLink(l[n] || l.at(-1)); if (n === l.length - 1) copied(); }))); }
     else body.push(big(t("word"), () => { download(made, fileName(title, ".docx")); copied(); }), big(t("txt"), () => { download(new Blob(["\ufeff" + asText()], { type: "text/plain" }), fileName(title, ".txt")); copied(); }, true));
+    // subtitles of one recording: the open page, or the only one that has times
+    const timed = (sec ? [sec] : secs(doc)).map(c => doc.items.slice(...span(c)).filter(i => i.at && i.t)).filter(l => l.length);
+    if (timed.length === 1) {
+      const text = srt(timed[0]), nm = fileName((sec?.t || title), ".srt"), sub = new File([text], nm, { type: "application/x-subrip" }), plainSub = new File([text], nm.replace(/srt$/, "txt"), { type: "text/plain" });
+      const able = x => { try { return !!navigator.canShare?.({ files: [x] }); } catch { return false; } }, give = able(sub) ? sub : able(plainSub) ? plainSub : null;
+      const link = how === "link" ? url("./").split(/[?#]/)[0] + "#w=" + await pack({ t: title, r: text, n: nm, u: app.ui }) : "";
+      const b = big(t("srt"), async () => {
+        if (how === "share" && give) navigator.share({ files: [give] }).catch(e => { if (e.name !== "AbortError") { console.error(e); note(t("oops"), { bad: true }); } });
+        else if (how === "link" && link.length < 31000) TG().openLink(link);
+        else if (how) { try { await navigator.clipboard.writeText(text); b.textContent = t("srtCopied"); } catch { b.textContent = t("oops"); } }
+        else download(sub, nm);
+      }, true); body.push(b);
+    }
     const c = big(t("copy"), async () => { try { await navigator.clipboard.writeText(asText()); } catch { const a = el("textarea", { value: asText() }); $("#dlg").append(a); a.select(); document.execCommand("copy"); a.remove(); } c.textContent = t("copied"); }, true); body.push(c);
     if (how) body.push(el("p", { className: "say", textContent: t(how === "share" ? "outShare" : "outTg") }));
   }
@@ -328,7 +364,7 @@ $("#out").onclick = async () => {
 async function arrive() { // opened by such a link: make the file here
   const s = location.hash.match(/^#w=(.+)/)?.[1]; if (!s) return;
   history.replaceState(null, "", location.pathname);
-  try { const d = await open(s), go = () => download(Docx.make({ title: d.t, kind: d.k, author: d.a, items: d.i.map(([h, x]) => ({ h, t: x })) }, d.s), fileName(d.t, ".docx")); app.ui = d.u === "en" ? "en" : "am"; render(); idle(); sheet(t("ready"), [el("p", { className: "say", textContent: d.t }), el("button", { className: "big", textContent: t("save"), onclick: go })]); } catch (e) { console.error(e); note(t("oops"), { bad: true }); }
+  try { const d = await open(s), go = () => d.r ? download(new Blob([d.r], { type: "application/x-subrip" }), d.n) : download(Docx.make({ title: d.t, kind: d.k, author: d.a, items: d.i.map(([h, x]) => ({ h, t: x })) }, d.s), fileName(d.t, ".docx")); app.ui = d.u === "en" ? "en" : "am"; render(); idle(); sheet(t("ready"), [el("p", { className: "say", textContent: d.t }), el("button", { className: "big", textContent: t("save"), onclick: go })]); } catch (e) { console.error(e); note(t("oops"), { bad: true }); }
 }
 
 // ---------- sheets

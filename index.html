@@ -29,6 +29,7 @@ main { max-width: 680px; margin: 0 auto; padding: 28px 22px 230px; }
 #text p { margin: 0 0 18px; white-space: pre-wrap; border-radius: 6px; }
 [contenteditable]:focus { outline: none; background: var(--soft); box-shadow: 0 0 0 8px var(--soft); }
 [contenteditable]:empty::before { content: attr(data-hint); color: var(--draft); }
+#text p[data-time] { position: relative; padding-left: 62px; margin-bottom: 8px; } #text p[data-time]::before { content: attr(data-time); position: absolute; left: 0; color: var(--green); font: 700 15px/2.35 system-ui, sans-serif; }
 #draft { color: var(--draft); }
 #empty { color: var(--dim); text-align: center; padding: 26px 0; }
 #empty b { display: block; color: var(--ink); font-size: 20px; margin-bottom: 6px; }
