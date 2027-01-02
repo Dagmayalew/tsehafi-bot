@@ -12,7 +12,7 @@ const Mp4 = (() => {
         const tag = d.getUint8(p++), n = len();
         if (tag === 3) { const f = d.getUint8(p + 2); p += 3 + (f & 128 ? 2 : 0) + (f & 64 ? 1 + d.getUint8(p + 3) : 0) + (f & 32 ? 2 : 0); }
         else if (tag === 4) p += 13;
-        else if (tag === 5) { const x = d.getUint16(p); return { kind: x >> 11, hz: x >> 7 & 15, ch: x >> 3 & 15 }; }
+        else if (tag === 5) { const x = d.getUint16(p); return { kind: x >> 11, hz: x >> 7 & 15, ch: x >> 3 & 15, raw: new Uint8Array(d.buffer.slice(d.byteOffset + p, d.byteOffset + p + n)) }; }
         else p += n;
       }
     }
@@ -63,5 +63,5 @@ const Mp4 = (() => {
     }
     await flush(); const all = new Float32Array(out.reduce((n, a) => n + a.length, 0)); let p = 0; for (const a of out) { all.set(a, p); p += a.length; } return all.length > k.skip ? all.slice(k.skip) : null;
   }
-  return { sound };
+  return { sound, parts: { boxes, find, name, view, config } };
 })();

@@ -1,4 +1,5 @@
-// Draws the timed lines onto the video and records the result, all on this phone. It plays the video once, so it takes as long as the video.
+// Draws the timed lines onto the video, all on this phone. movie.js does it with the original sound; where a phone can't,
+// the video is played once and recorded, which takes as long as the video and compresses the sound again.
 "use strict";
 const Burn = (() => {
   const TYPES = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm"];
@@ -13,8 +14,9 @@ const Burn = (() => {
     const k = Math.min(1, 1920 / Math.max(v.videoWidth, v.videoHeight), 1080 / Math.min(v.videoWidth, v.videoHeight)), even = n => Math.round(n * k / 2) * 2;
     const W = canvas.width = even(v.videoWidth), H = canvas.height = even(v.videoHeight);
     const cue = s => lines.find((l, i) => { const n = lines[i + 1]?.at[0] ?? 1e9; return s >= l.at[0] && s < (n - l.at[1] < .5 ? n : l.at[1]); }); // short gaps don't flicker
-    function draw(s) {
-      g.drawImage(v, 0, 0, W, H); const l = cue(s); if (!l) return;
+    const draw = s => { g.drawImage(v, 0, 0, W, H); words(g, W, H, s); };
+    function words(g, W, H, s) {
+      const l = cue(s); if (!l) return;
       const px = Math.round(Math.min(W, H * .75) * [.055, .07, .09][look.size - 1]); g.font = `700 ${px}px Geez, system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
       const rows = [""]; for (const w of l.t.split(/\s+/)) { const x = rows.at(-1) ? rows.at(-1) + " " + w : w; if (g.measureText(x).width > W * .84 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = x; }
       const mid = H * (look.place === "mid" ? .5 : .74); g.lineWidth = px * .24; g.strokeStyle = "#000"; g.fillStyle = "#fff"; // above TikTok's own caption and buttons
@@ -22,13 +24,22 @@ const Burn = (() => {
     }
     const first = lines[0] ? (lines[0].at[0] + lines[0].at[1]) / 2 : 0;
     const peek = async () => { if (job) return; if (Math.abs(v.currentTime - first) > .01) { const s = wait(v, "seeked"); v.currentTime = Math.min(first, v.duration - .05); await s; } draw(first); };
-    async function make(step) { // call it straight from a tap: playing with sound needs one
-      const sound = new AudioContext(), to = sound.createMediaStreamDestination(); sound.createMediaElementSource(v).connect(to); const on = sound.resume();
+    let fast = await Movie.plan(file); if (gone) throw new Error("stopped");
+    async function make(step) {
+      if (!fast) return record(step);
+      let lock; try { lock = await navigator.wakeLock?.request("screen"); } catch { }
+      let on = true; job = () => { on = false; };
+      try { const b = await Movie.make(file, fast, (g, s) => words(g, fast.w, fast.h, s), step, () => on); close(); return b; }
+      catch (e) { if (!on) throw e; console.error(e); fast = null; job = null; throw new Error("again"); } // the next tap records instead
+      finally { lock?.release(); }
+    }
+    async function record(step) { // call it straight from a tap: playing with sound needs one
+      const sound = new AudioContext({ sampleRate: 48000 }), to = sound.createMediaStreamDestination(); sound.createMediaElementSource(v).connect(to); const on = sound.resume();
       v.currentTime = 0; const stream = canvas.captureStream(30); let lock, rec, raf;
       try {
         await v.play(); v.pause(); await on; if (v.currentTime > .01) { const s = wait(v, "seeked"); v.currentTime = 0; await s; } draw(0);
         to.stream.getAudioTracks().forEach(x => stream.addTrack(x));
-        const parts = [], mime = type(); rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: W * H > 1e6 ? 1e7 : 5e6, audioBitsPerSecond: 128000 });
+        const parts = [], mime = type(); rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: W * H > 1e6 ? 2e7 : 1e7, audioBitsPerSecond: 256000 });
         try { lock = await navigator.wakeLock?.request("screen"); } catch { }
         return await new Promise((ok, no) => {
           const hide = () => { if (document.hidden) end(new Error("hidden")); };
@@ -40,7 +51,7 @@ const Burn = (() => {
         });
       } finally { lock?.release(); stream.getTracks().forEach(x => x.stop()); sound.close(); close(); }
     }
-    return { canvas, peek, make, close };
+    return { canvas, peek, make, close, slow: () => !fast };
   }
   return { open, type };
 })();
